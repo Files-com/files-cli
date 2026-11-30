@@ -864,6 +864,124 @@
       ]
     },
     {
+      "name": "application-connections list",
+      "group": "application-connections",
+      "description": "List Application Connections",
+      "auth_required": true,
+      "parameters": [
+        {
+          "name": "--sort-by",
+          "type": "object",
+          "required": false,
+          "description": "If set, sort records by the specified field in either `asc` or `desc` direction. Valid fields are `workspace_id`, `name` or `application_key`."
+        },
+        {
+          "name": "--filter",
+          "type": "object",
+          "required": false,
+          "description": "If set, return records where the specified field is equal to the supplied value. Valid fields are `workspace_id` and `application_key`. Valid field combinations are `[ workspace_id, application_key ]`."
+        },
+        {
+          "name": "--filter-prefix",
+          "type": "object",
+          "required": false,
+          "description": "If set, return records where the specified field is prefixed by the supplied value. Valid fields are `application_key`."
+        }
+      ]
+    },
+    {
+      "name": "application-connections find",
+      "group": "application-connections",
+      "description": "Show Application Connection",
+      "auth_required": true,
+      "parameters": [
+        {
+          "name": "--id",
+          "type": "int64",
+          "required": true,
+          "description": "Application Connection ID."
+        }
+      ]
+    },
+    {
+      "name": "application-connections create",
+      "group": "application-connections",
+      "description": "Create Application Connection",
+      "auth_required": true,
+      "parameters": [
+        {
+          "name": "--name",
+          "type": "string",
+          "required": true,
+          "description": "Connection display name."
+        },
+        {
+          "name": "--secret-id",
+          "type": "int64",
+          "required": false,
+          "description": "ID of the credential in the Secret Store, if the connection uses a credential."
+        },
+        {
+          "name": "--application-key",
+          "type": "string",
+          "required": true,
+          "description": "Application key from the Automation applications list."
+        },
+        {
+          "name": "--origin",
+          "type": "string",
+          "required": true,
+          "description": "HTTPS origin for this connection."
+        },
+        {
+          "name": "--workspace-id",
+          "type": "int64",
+          "required": false,
+          "description": "Workspace that owns this connection."
+        }
+      ]
+    },
+    {
+      "name": "application-connections update",
+      "group": "application-connections",
+      "description": "Update Application Connection",
+      "auth_required": true,
+      "parameters": [
+        {
+          "name": "--id",
+          "type": "int64",
+          "required": true,
+          "description": "Application Connection ID."
+        },
+        {
+          "name": "--name",
+          "type": "string",
+          "required": false,
+          "description": "Connection display name."
+        },
+        {
+          "name": "--secret-id",
+          "type": "int64",
+          "required": false,
+          "description": "ID of the credential in the Secret Store, if the connection uses a credential."
+        }
+      ]
+    },
+    {
+      "name": "application-connections delete",
+      "group": "application-connections",
+      "description": "Delete Application Connection",
+      "auth_required": true,
+      "parameters": [
+        {
+          "name": "--id",
+          "type": "int64",
+          "required": true,
+          "description": "Application Connection ID."
+        }
+      ]
+    },
+    {
       "name": "apps list",
       "group": "apps",
       "description": "List Apps",
@@ -1633,6 +1751,29 @@
           "required": true,
           "description": "Automation ID."
         }
+      ]
+    },
+    {
+      "name": "automations list-application-actions",
+      "group": "automations",
+      "description": "List actions available for an Automation application",
+      "auth_required": true,
+      "parameters": [
+        {
+          "name": "--application-key",
+          "type": "string",
+          "required": true,
+          "description": "Application key returned by the Automation applications list."
+        }
+      ]
+    },
+    {
+      "name": "automations list-applications",
+      "group": "automations",
+      "description": "List applications available in the Automation builder",
+      "auth_required": true,
+      "parameters": [
+
       ]
     },
     {
@@ -3950,7 +4091,7 @@
           "name": "--destination",
           "type": "enum",
           "required": false,
-          "description": "Where this custom domain routes. Can be `site_alias`, `public_hosting`, `s3_endpoint`, or `unassigned` (not routing traffic). Set to `unassigned` automatically when a bound `public_hosting` folder behavior is deleted, and can be set manually via the API for any reason."
+          "description": "Where this custom domain routes. Can be `site_alias`, `public_hosting`, `s3_endpoint`, `file_content`, or `unassigned` (not routing traffic). Each Site can have one File Content domain in its default workspace. It applies to the whole Site and uses the Site's existing dedicated HTTPS IPs. Set to `unassigned` automatically when a bound `public_hosting` folder behavior is deleted, and can be set manually via the API for any reason."
         },
         {
           "name": "--folder-behavior-id",
@@ -4020,7 +4161,7 @@
           "name": "--destination",
           "type": "enum",
           "required": false,
-          "description": "Where this custom domain routes. Can be `site_alias`, `public_hosting`, `s3_endpoint`, or `unassigned` (not routing traffic). Set to `unassigned` automatically when a bound `public_hosting` folder behavior is deleted, and can be set manually via the API for any reason."
+          "description": "Where this custom domain routes. Can be `site_alias`, `public_hosting`, `s3_endpoint`, `file_content`, or `unassigned` (not routing traffic). Each Site can have one File Content domain in its default workspace. It applies to the whole Site and uses the Site's existing dedicated HTTPS IPs. Set to `unassigned` automatically when a bound `public_hosting` folder behavior is deleted, and can be set manually via the API for any reason."
         },
         {
           "name": "--folder-behavior-id",

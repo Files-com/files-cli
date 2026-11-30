@@ -188,6 +188,148 @@ func Automations() *cobra.Command {
 	lib.SetCommandEffect(cmdFind, lib.EffectReadOnly)
 	lib.SetCommandResponse(cmdFind, "Automation", false)
 	Automations.AddCommand(cmdFind)
+	var fieldsListApplicationActions []string
+	var formatListApplicationActions []string
+	usePagerListApplicationActions := true
+	filterbyListApplicationActions := make(map[string]string)
+	paramsAutomationListApplicationActions := files_sdk.AutomationListApplicationActionsParams{}
+	var MaxPagesListApplicationActions int64
+	var jsonEnvelopeListApplicationActions bool
+
+	cmdListApplicationActions := &cobra.Command{
+		Use:   "list-application-actions",
+		Short: "List actions available for an Automation application",
+		Long:  `List actions available for an Automation application`,
+		Args:  cobra.NoArgs,
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := cmd.Context()
+			config := ctx.Value("config").(files_sdk.Config)
+			params := paramsAutomationListApplicationActions
+			params.MaxPages = MaxPagesListApplicationActions
+			var envelopeStyle string
+			if jsonEnvelopeListApplicationActions {
+				var envelopeErr error
+				if envelopeStyle, envelopeErr = lib.PrepareJSONEnvelope(cmd, Profile(cmd).Current().SetResourceFormat(cmd, formatListApplicationActions), &params.MaxPages); envelopeErr != nil {
+					return envelopeErr
+				}
+			}
+
+			client := automation.Client{Config: config}
+			it, err := client.ListApplicationActions(params, files_sdk.WithContext(ctx))
+			it.OnPageError = func(err error) (*[]interface{}, error) {
+				overriddenValues, newErr := lib.ErrorWithOriginalResponse(err, config.Logger)
+				values, ok := overriddenValues.([]interface{})
+				if ok {
+					return &values, newErr
+				} else {
+					return &[]interface{}{}, newErr
+				}
+			}
+			if err != nil {
+				return lib.CliClientError(Profile(cmd), err, cmd.ErrOrStderr())
+			}
+			var listFilter lib.FilterIter
+			if len(filterbyListApplicationActions) > 0 {
+				listFilter = func(i interface{}) (interface{}, bool, error) {
+					matchOk, err := lib.MatchFilter(filterbyListApplicationActions, i)
+					return i, matchOk, err
+				}
+			}
+			if jsonEnvelopeListApplicationActions {
+				err = lib.JSONEnvelopeIter(it, fieldsListApplicationActions, listFilter, usePagerListApplicationActions, envelopeStyle, cmd.OutOrStdout())
+			} else {
+				err = lib.FormatIter(ctx, it, Profile(cmd).Current().SetResourceFormat(cmd, formatListApplicationActions), fieldsListApplicationActions, usePagerListApplicationActions, listFilter, cmd.OutOrStdout())
+			}
+			return lib.CliClientError(Profile(cmd), err, cmd.ErrOrStderr())
+		},
+	}
+
+	cmdListApplicationActions.Flags().StringToStringVar(&filterbyListApplicationActions, "filter-by", filterbyListApplicationActions, "Client-side wildcard filtering, for example field-name=*.jpg or field-name=?ello")
+	lib.SetFlagDisplayType(cmdListApplicationActions.Flags(), "filter-by", "field=pattern")
+
+	cmdListApplicationActions.Flags().StringVar(&paramsAutomationListApplicationActions.Cursor, "cursor", "", "Used for pagination.  When a list request has more records available, cursors are provided in the response headers `X-Files-Cursor-Next` and `X-Files-Cursor-Prev`.  Send one of those cursor value here to resume an existing list from the next available record.  Note: many of our SDKs have iterator methods that will automatically handle cursor-based pagination.")
+	cmdListApplicationActions.Flags().Int64Var(&paramsAutomationListApplicationActions.PerPage, "per-page", 0, "Number of records to show per page.  (Max: 10000, 1,000 or less is recommended).")
+	cmdListApplicationActions.Flags().StringVar(&paramsAutomationListApplicationActions.ApplicationKey, "application-key", "", "Application key returned by the Automation applications list.")
+	lib.SetFlagAPIRequired(cmdListApplicationActions.Flags(), "application-key")
+
+	cmdListApplicationActions.Flags().Int64VarP(&MaxPagesListApplicationActions, "max-pages", "m", 0, "When per-page is set max-pages limits the total number of pages requested")
+	cmdListApplicationActions.Flags().StringSliceVar(&fieldsListApplicationActions, "fields", []string{}, "comma separated list of field names to include in response")
+	cmdListApplicationActions.Flags().StringSliceVar(&formatListApplicationActions, "format", lib.FormatDefaults, lib.FormatHelpText)
+	cmdListApplicationActions.Flags().BoolVar(&usePagerListApplicationActions, "use-pager", usePagerListApplicationActions, "Use $PAGER (.ie less, more, etc)")
+	cmdListApplicationActions.Flags().BoolVar(&jsonEnvelopeListApplicationActions, "json-envelope", false, lib.JSONEnvelopeHelpText)
+	lib.SetCommandEffect(cmdListApplicationActions, lib.EffectReadOnly)
+	lib.SetCommandResponse(cmdListApplicationActions, "AutomationApplicationAction", true)
+	Automations.AddCommand(cmdListApplicationActions)
+	var fieldsListApplications []string
+	var formatListApplications []string
+	usePagerListApplications := true
+	filterbyListApplications := make(map[string]string)
+	paramsAutomationListApplications := files_sdk.AutomationListApplicationsParams{}
+	var MaxPagesListApplications int64
+	var jsonEnvelopeListApplications bool
+
+	cmdListApplications := &cobra.Command{
+		Use:   "list-applications",
+		Short: "List applications available in the Automation builder",
+		Long:  `List applications available in the Automation builder`,
+		Args:  cobra.NoArgs,
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := cmd.Context()
+			config := ctx.Value("config").(files_sdk.Config)
+			params := paramsAutomationListApplications
+			params.MaxPages = MaxPagesListApplications
+			var envelopeStyle string
+			if jsonEnvelopeListApplications {
+				var envelopeErr error
+				if envelopeStyle, envelopeErr = lib.PrepareJSONEnvelope(cmd, Profile(cmd).Current().SetResourceFormat(cmd, formatListApplications), &params.MaxPages); envelopeErr != nil {
+					return envelopeErr
+				}
+			}
+
+			client := automation.Client{Config: config}
+			it, err := client.ListApplications(params, files_sdk.WithContext(ctx))
+			it.OnPageError = func(err error) (*[]interface{}, error) {
+				overriddenValues, newErr := lib.ErrorWithOriginalResponse(err, config.Logger)
+				values, ok := overriddenValues.([]interface{})
+				if ok {
+					return &values, newErr
+				} else {
+					return &[]interface{}{}, newErr
+				}
+			}
+			if err != nil {
+				return lib.CliClientError(Profile(cmd), err, cmd.ErrOrStderr())
+			}
+			var listFilter lib.FilterIter
+			if len(filterbyListApplications) > 0 {
+				listFilter = func(i interface{}) (interface{}, bool, error) {
+					matchOk, err := lib.MatchFilter(filterbyListApplications, i)
+					return i, matchOk, err
+				}
+			}
+			if jsonEnvelopeListApplications {
+				err = lib.JSONEnvelopeIter(it, fieldsListApplications, listFilter, usePagerListApplications, envelopeStyle, cmd.OutOrStdout())
+			} else {
+				err = lib.FormatIter(ctx, it, Profile(cmd).Current().SetResourceFormat(cmd, formatListApplications), fieldsListApplications, usePagerListApplications, listFilter, cmd.OutOrStdout())
+			}
+			return lib.CliClientError(Profile(cmd), err, cmd.ErrOrStderr())
+		},
+	}
+
+	cmdListApplications.Flags().StringToStringVar(&filterbyListApplications, "filter-by", filterbyListApplications, "Client-side wildcard filtering, for example field-name=*.jpg or field-name=?ello")
+	lib.SetFlagDisplayType(cmdListApplications.Flags(), "filter-by", "field=pattern")
+
+	cmdListApplications.Flags().StringVar(&paramsAutomationListApplications.Cursor, "cursor", "", "Used for pagination.  When a list request has more records available, cursors are provided in the response headers `X-Files-Cursor-Next` and `X-Files-Cursor-Prev`.  Send one of those cursor value here to resume an existing list from the next available record.  Note: many of our SDKs have iterator methods that will automatically handle cursor-based pagination.")
+	cmdListApplications.Flags().Int64Var(&paramsAutomationListApplications.PerPage, "per-page", 0, "Number of records to show per page.  (Max: 10000, 1,000 or less is recommended).")
+
+	cmdListApplications.Flags().Int64VarP(&MaxPagesListApplications, "max-pages", "m", 0, "When per-page is set max-pages limits the total number of pages requested")
+	cmdListApplications.Flags().StringSliceVar(&fieldsListApplications, "fields", []string{}, "comma separated list of field names to include in response")
+	cmdListApplications.Flags().StringSliceVar(&formatListApplications, "format", lib.FormatDefaults, lib.FormatHelpText)
+	cmdListApplications.Flags().BoolVar(&usePagerListApplications, "use-pager", usePagerListApplications, "Use $PAGER (.ie less, more, etc)")
+	cmdListApplications.Flags().BoolVar(&jsonEnvelopeListApplications, "json-envelope", false, lib.JSONEnvelopeHelpText)
+	lib.SetCommandEffect(cmdListApplications, lib.EffectReadOnly)
+	lib.SetCommandResponse(cmdListApplications, "AutomationApplication", true)
+	Automations.AddCommand(cmdListApplications)
 	var fieldsGetAuthoringSchema []string
 	var formatGetAuthoringSchema []string
 	usePagerGetAuthoringSchema := true

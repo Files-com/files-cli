@@ -243,6 +243,20 @@ Show Automation.
 | --- | --- | --- |
 | `--id` | int64 | Automation ID. **Required.** |
 
+### `files-cli automations list-application-actions`
+
+List actions available for an Automation application.
+
+| Flag | Type | Description |
+| --- | --- | --- |
+| `--application-key` | string | Application key returned by the Automation applications list. **Required.** |
+
+### `files-cli automations list-applications`
+
+List applications available in the Automation builder.
+
+No flags beyond the global ones.
+
 ### `files-cli automations get-authoring-schema`
 
 Show the Automation v2 authoring schema and active node catalog.
