@@ -550,7 +550,7 @@ interactions:
     url: https://app.files.com/api/rest/v1/file_actions/begin_upload/tmp/TestUpload-files-cli_upload-copy_foo_to_dest_%28with_destination_slash%29/dest-root/dest/foo/baz.txt
     method: POST
   response:
-    body: '[{"send":{"partsize":"required-header Content-Length","partdata":"body"},"action":"put/write","ask_about_overwrites":false,"available_parts":10000,"expires":"2025-05-23T17:52:42Z","headers":{},"http_method":"PUT","next_partsize":6291456,"parallel_parts":true,"retry_parts":true,"parameters":{},"part_number":1,"partsize":5242880,"ref":"put-13456156345","upload_uri":"https://s3.amazonaws.com/objects.brickftp.com/metadata/134942/991039a2-13bf-4946-bf90-d8af760a1520?X-Amz-Algorithm=AWS4-HMAC-SHA256\u0026X-Amz-Credential=AKIAIEWLY3MN4YGZQOWA%2F20250523%2Fus-east-1%2Fs3%2Faws4_request\u0026X-Amz-Date=20250523T173742Z\u0026X-Amz-Expires=900\u0026X-Amz-SignedHeaders=host\u0026partNumber=1\u0026response-content-type=application%2Foctet-stream\u0026uploadId=57Imjhd6eTRG6IUKrlh.1jg.giEUrCZaP6tfk0Qu0rjavRRyR.WhpMcceO6ToAK1JOZ3qvs0yEei8JHkqIlH8tvXlE2BfOSVfKXONxNWC0w03O5RnAC_l1JbGKOPSDoT\u0026X-Amz-Signature=b918159ea6639d7cfe6b534cab8093bef9e19520a854312f594b638c166d5a00"}]'
+    body: '[{"send":{"partsize":"required-header Content-Length","partdata":"body"},"action":"put/write","ask_about_overwrites":false,"available_parts":10000,"expires":"2025-05-23T17:52:42Z","headers":{},"http_method":"PUT","next_partsize":6291456,"parallel_parts":true,"retry_parts":true,"parameters":{},"part_number":1,"partsize":5242880,"ref":"put-13456156345","upload_uri":"https://s3.amazonaws.com/objects.brickftp.com/metadata/134942/991039a2-13bf-4946-bf90-d8af760a1520?X-Amz-Algorithm=AWS4-HMAC-SHA256\u0026X-Amz-Credential=AKIDEXAMPLE%2F20250523%2Fus-east-1%2Fs3%2Faws4_request\u0026X-Amz-Date=20250523T173742Z\u0026X-Amz-Expires=900\u0026X-Amz-SignedHeaders=host\u0026partNumber=1\u0026response-content-type=application%2Foctet-stream\u0026uploadId=57Imjhd6eTRG6IUKrlh.1jg.giEUrCZaP6tfk0Qu0rjavRRyR.WhpMcceO6ToAK1JOZ3qvs0yEei8JHkqIlH8tvXlE2BfOSVfKXONxNWC0w03O5RnAC_l1JbGKOPSDoT\u0026X-Amz-Signature=b918159ea6639d7cfe6b534cab8093bef9e19520a854312f594b638c166d5a00"}]'
     headers:
       Cache-Control:
       - no-cache, no-store, max-age=0, must-revalidate
@@ -595,7 +595,7 @@ interactions:
     headers:
       Content-Length:
       - "0"
-    url: https://s3.amazonaws.com/objects.brickftp.com/metadata/134942/991039a2-13bf-4946-bf90-d8af760a1520?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=AKIAIEWLY3MN4YGZQOWA%2F20250523%2Fus-east-1%2Fs3%2Faws4_request&X-Amz-Date=20250523T173742Z&X-Amz-Expires=900&X-Amz-SignedHeaders=host&partNumber=1&response-content-type=application%2Foctet-stream&uploadId=57Imjhd6eTRG6IUKrlh.1jg.giEUrCZaP6tfk0Qu0rjavRRyR.WhpMcceO6ToAK1JOZ3qvs0yEei8JHkqIlH8tvXlE2BfOSVfKXONxNWC0w03O5RnAC_l1JbGKOPSDoT&X-Amz-Signature=b918159ea6639d7cfe6b534cab8093bef9e19520a854312f594b638c166d5a00
+    url: https://s3.amazonaws.com/objects.brickftp.com/metadata/134942/991039a2-13bf-4946-bf90-d8af760a1520?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=AKIDEXAMPLE%2F20250523%2Fus-east-1%2Fs3%2Faws4_request&X-Amz-Date=20250523T173742Z&X-Amz-Expires=900&X-Amz-SignedHeaders=host&partNumber=1&response-content-type=application%2Foctet-stream&uploadId=57Imjhd6eTRG6IUKrlh.1jg.giEUrCZaP6tfk0Qu0rjavRRyR.WhpMcceO6ToAK1JOZ3qvs0yEei8JHkqIlH8tvXlE2BfOSVfKXONxNWC0w03O5RnAC_l1JbGKOPSDoT&X-Amz-Signature=b918159ea6639d7cfe6b534cab8093bef9e19520a854312f594b638c166d5a00
     method: PUT
   response:
     body: ""

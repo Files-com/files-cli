@@ -9,6 +9,7 @@ import (
 	"net/http/httptest"
 	"os"
 	"path/filepath"
+	"regexp"
 	"strings"
 	"testing"
 	"time"
@@ -39,6 +40,16 @@ func (t replayOnlyTransport) RoundTrip(req *http.Request) (*http.Response, error
 		req.Body.Close()
 	}
 	return nil, fmt.Errorf("replay only: %s %s is not recorded in %s and network access is disabled", req.Method, req.URL, t.cassette)
+}
+
+// Saved cassettes hold a placeholder access key ID in presigned storage URLs, in the API response that returns each
+// URL and in the request that uses it, so replay still matches. Recording sends the real URLs.
+var presignedCredential = regexp.MustCompile(`(X-Amz-Credential=)[0-9A-Z]{16,128}(%2F)`)
+
+func savePlaceholderCredential(i *cassette.Interaction) error {
+	i.Request.URL = presignedCredential.ReplaceAllString(i.Request.URL, "${1}AKIDEXAMPLE${2}")
+	i.Response.Body = presignedCredential.ReplaceAllString(i.Response.Body, "${1}AKIDEXAMPLE${2}")
+	return nil
 }
 
 func CreateConfig(fixture string) (*recorder.Recorder, files_sdk.Config, error) {
@@ -73,6 +84,7 @@ func CreateConfig(fixture string) (*recorder.Recorder, files_sdk.Config, error) 
 		delete(i.Request.Headers, "X-Filesapi-Key")
 		return nil
 	})
+	r.AddSaveFilter(savePlaceholderCredential)
 	if Version == "" {
 		Version = "10.0.0"
 	}
