@@ -597,14 +597,12 @@ func CreateSession(ctx context.Context, paramsSessionCreate files_sdk.SessionCre
 			profile.SetOnConfig()
 			result, err = createSession(*profile.Config, paramsSessionCreate)
 		}
-		var respErr files_sdk.ResponseError
-		if errors.As(err, &respErr) {
-			if respErr.Type == "not-authenticated/lockout-region-mismatch" {
-				profile.Current().Endpoint = respErr.Data.Host
-				profile.SessionId = ""
-				profile.SetOnConfig()
-				result, err = createSession(*profile.Config, paramsSessionCreate)
-			}
+		var mismatch *files_sdk.RegionMismatchError
+		if errors.As(err, &mismatch) && mismatch.Approved && mismatch.Reason == files_sdk.RegionMismatchDisabled {
+			profile.Config.EndpointOverride = mismatch.Origin
+			profile.SessionId = ""
+			profile.SetOnConfig()
+			result, err = createSession(*profile.Config, paramsSessionCreate)
 		}
 	}
 	if err != nil {
@@ -630,6 +628,7 @@ func CreateSession(ctx context.Context, paramsSessionCreate files_sdk.SessionCre
 }
 
 func createSession(config files_sdk.Config, params files_sdk.SessionCreateParams) (files_sdk.Session, error) {
+	config.DisableRegionRelocation = true
 	return (&session.Client{Config: config}).Create(params, files_sdk.RequestOption(func(r *http.Request) error {
 		r.Header.Del("X-FilesAPI-Auth")
 		r.Header.Del("X-FilesAPI-Key")
