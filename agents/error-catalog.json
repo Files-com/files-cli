@@ -507,6 +507,12 @@
       "category": "not-authorized"
     },
     {
+      "type": "not-authorized/forbidden",
+      "title": "Forbidden",
+      "http_code": 403,
+      "category": "not-authorized"
+    },
+    {
       "type": "not-authorized/full-permission-required",
       "title": "Full Permission Required",
       "http_code": 403,
