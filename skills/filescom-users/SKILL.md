@@ -230,7 +230,7 @@ Update User.
 | `--workspace-admin` | bool | Whether the user is an administrator of their own Custom Workspace. Does not reflect administration granted through Permissions. |
 | `--username` | string | User's username |
 | `--workspace-id` | int64 | Workspace ID. Only Site Administrators can change this field. Values supplied by Workspace Administrators, Group Administrators, or other non-Site Administrators using `/user` are ignored. |
-| `--clear-2fa` | bool | If true when changing authentication_method from `password` to `sso`, remove all two-factor methods. Ignored in all other cases. |
+| `--clear-2fa` | bool | If true when changing authentication_method from `password` to `sso`, remove all two-factor methods; ignored in all other cases. Whenever this is true and the user has a two-factor method whose setup is complete, the request requires re-authentication. |
 | `--convert-to-partner-user` | bool | Required when assigning a Partner to an existing non-Partner user. If true, convert the user by assigning the partner_id provided. |
 
 ### `files-cli users delete`
