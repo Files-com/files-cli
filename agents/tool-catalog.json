@@ -3093,7 +3093,7 @@
           "name": "--finalize-snapshot",
           "type": "bool",
           "required": false,
-          "description": "If true, finalize the snapshot of this bundle's contents. Note that `create_snapshot` must also be true."
+          "description": "Has no effect. A Share Link's snapshot is always finalized when the link is created."
         },
         {
           "name": "--max-uses",
@@ -3343,7 +3343,7 @@
           "name": "--finalize-snapshot",
           "type": "bool",
           "required": false,
-          "description": "If true, finalize the snapshot of this bundle's contents. Note that `create_snapshot` must also be true."
+          "description": "Has no effect. A Share Link's snapshot is always finalized when the link is created."
         },
         {
           "name": "--inbox-id",
