@@ -12,6 +12,8 @@ All permissions can be managed via Groups, and Groups can also be synced to your
 
 Files.com's Group Admin feature allows you to define Group Admins, who then have access to add and remove users within their groups.
 
+Group Admins are always members of the groups they administer. They receive the group's folder permissions, protocol access, and any Workspace or Child Site administration assigned to the group.
+
 All subcommands also accept the flags documented in [`CONTEXT.md`](../../CONTEXT.md) (`--api-key`, `--format`, `--workspace-id`, `--debug`, and the pagination flags `--cursor` / `--per-page` / `--max-pages` on `list`). Those are not repeated below.
 
 ## Commands
@@ -44,8 +46,8 @@ Create Group.
 | Flag | Type | Description |
 | --- | --- | --- |
 | `--notes` | string | Group notes. |
-| `--user-ids` | string | A list of user ids. If sent as a string, should be comma-delimited. |
-| `--admin-ids` | string | A list of group admin user ids. If sent as a string, should be comma-delimited. |
+| `--user-ids` | string | A list of group member user IDs. Users listed in `admin_ids` are also members, even if omitted from this list. If sent as a string, use a comma-delimited list. |
+| `--admin-ids` | string | A list of Group Admin user IDs. Each listed user is also a group member and receives the group's access, even if omitted from `user_ids`. If sent as a string, use a comma-delimited list. |
 | `--ai-assistant-personality-id` | int64 | AI Assistant Personality ID assigned to this Group, if any. Users in the Group inherit it unless a direct per-user or Partner assignment overrides it. |
 | `--ftp-permission` | bool | If true, users in this group can use FTP to login.  This will override a false value of `ftp_permission` on the user level. |
 | `--sftp-permission` | bool | If true, users in this group can use SFTP to login.  This will override a false value of `sftp_permission` on the user level. |
@@ -66,8 +68,8 @@ Update Group.
 | --- | --- | --- |
 | `--id` | int64 | Group ID. **Required.** |
 | `--notes` | string | Group notes. |
-| `--user-ids` | string | A list of user ids. If sent as a string, should be comma-delimited. |
-| `--admin-ids` | string | A list of group admin user ids. If sent as a string, should be comma-delimited. |
+| `--user-ids` | string | A list of group member user IDs. Users listed in `admin_ids` are also members, even if omitted from this list. If sent as a string, use a comma-delimited list. |
+| `--admin-ids` | string | A list of Group Admin user IDs. Each listed user is also a group member and receives the group's access, even if omitted from `user_ids`. If sent as a string, use a comma-delimited list. |
 | `--ai-assistant-personality-id` | int64 | AI Assistant Personality ID assigned to this Group, if any. Users in the Group inherit it unless a direct per-user or Partner assignment overrides it. |
 | `--ftp-permission` | bool | If true, users in this group can use FTP to login.  This will override a false value of `ftp_permission` on the user level. |
 | `--sftp-permission` | bool | If true, users in this group can use SFTP to login.  This will override a false value of `sftp_permission` on the user level. |
