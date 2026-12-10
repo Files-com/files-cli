@@ -185,6 +185,7 @@ func CustomDomains() *cobra.Command {
 	cmdCreate.Flags().Int64Var(&paramsCustomDomainCreate.WorkspaceId, "workspace-id", 0, "Workspace ID (0 for the default workspace).")
 	cmdCreate.Flags().StringVar(&CustomDomainCreateDestination, "destination", "", fmt.Sprintf("Where this custom domain routes. Can be `site_alias`, `public_hosting`, `s3_endpoint`, `file_content`, or `unassigned` (not routing traffic). Each Site can have one File Content domain in its default workspace. It applies to the whole Site and uses the Site's existing dedicated HTTPS IPs. Set to `unassigned` automatically when a bound `public_hosting` folder behavior is deleted, and can be set manually via the API for any reason. %v", reflect.ValueOf(paramsCustomDomainCreate.Destination.Enum()).MapKeys()))
 	lib.SetFlagEnum(cmdCreate.Flags(), "destination", paramsCustomDomainCreate.Destination.Enum())
+	cmdCreate.Flags().StringSliceVar(&paramsCustomDomainCreate.S3CorsAllowedOrigins, "s3-cors-allowed-origins", []string{}, "Exact HTTP or HTTPS origins allowed to make cross-origin S3 requests on this custom domain. Requires destination s3_endpoint. Include nondefault ports when needed. Wildcards and null origins are not supported. An unset or empty list disables CORS.")
 	cmdCreate.Flags().Int64Var(&paramsCustomDomainCreate.FolderBehaviorId, "folder-behavior-id", 0, "Public Hosting behavior ID when this domain routes to a specific Public Hosting behavior.  Preserved as historical context when `destination` becomes `unassigned`.")
 	cmdCreate.Flags().Int64Var(&paramsCustomDomainCreate.SslCertificateId, "ssl-certificate-id", 0, "Current SSL certificate ID.")
 	cmdCreate.Flags().StringVar(&paramsCustomDomainCreate.Domain, "domain", "", "Customer-owned domain name.")
@@ -270,6 +271,9 @@ func CustomDomains() *cobra.Command {
 			if cmd.Flags().Changed("destination") {
 				lib.FlagUpdate(cmd, "destination", paramsCustomDomainUpdate.Destination, mapParams)
 			}
+			if cmd.Flags().Changed("s3-cors-allowed-origins") {
+				lib.FlagUpdateLen(cmd, "s3_cors_allowed_origins", paramsCustomDomainUpdate.S3CorsAllowedOrigins, mapParams)
+			}
 			if cmd.Flags().Changed("folder-behavior-id") {
 				lib.FlagUpdate(cmd, "folder_behavior_id", paramsCustomDomainUpdate.FolderBehaviorId, mapParams)
 			}
@@ -292,6 +296,7 @@ func CustomDomains() *cobra.Command {
 	cmdUpdate.Flags().Int64Var(&paramsCustomDomainUpdate.WorkspaceId, "workspace-id", 0, "Workspace ID (0 for the default workspace).")
 	cmdUpdate.Flags().StringVar(&CustomDomainUpdateDestination, "destination", "", fmt.Sprintf("Where this custom domain routes. Can be `site_alias`, `public_hosting`, `s3_endpoint`, `file_content`, or `unassigned` (not routing traffic). Each Site can have one File Content domain in its default workspace. It applies to the whole Site and uses the Site's existing dedicated HTTPS IPs. Set to `unassigned` automatically when a bound `public_hosting` folder behavior is deleted, and can be set manually via the API for any reason. %v", reflect.ValueOf(paramsCustomDomainUpdate.Destination.Enum()).MapKeys()))
 	lib.SetFlagEnum(cmdUpdate.Flags(), "destination", paramsCustomDomainUpdate.Destination.Enum())
+	cmdUpdate.Flags().StringSliceVar(&paramsCustomDomainUpdate.S3CorsAllowedOrigins, "s3-cors-allowed-origins", []string{}, "Exact HTTP or HTTPS origins allowed to make cross-origin S3 requests on this custom domain. Requires destination s3_endpoint. Include nondefault ports when needed. Wildcards and null origins are not supported. An unset or empty list disables CORS.")
 	cmdUpdate.Flags().Int64Var(&paramsCustomDomainUpdate.FolderBehaviorId, "folder-behavior-id", 0, "Public Hosting behavior ID when this domain routes to a specific Public Hosting behavior.  Preserved as historical context when `destination` becomes `unassigned`.")
 	cmdUpdate.Flags().Int64Var(&paramsCustomDomainUpdate.SslCertificateId, "ssl-certificate-id", 0, "Current SSL certificate ID.")
 	cmdUpdate.Flags().StringVar(&paramsCustomDomainUpdate.Domain, "domain", "", "Customer-owned domain name.")
