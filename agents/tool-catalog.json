@@ -1504,6 +1504,58 @@
       ]
     },
     {
+      "name": "automation-form-filler-previews find",
+      "group": "automation-form-filler-previews",
+      "description": "Show Automation Form Filler Preview",
+      "auth_required": true,
+      "parameters": [
+        {
+          "name": "--id",
+          "type": "int64",
+          "required": true,
+          "description": "Automation Form Filler Preview ID."
+        }
+      ]
+    },
+    {
+      "name": "automation-form-filler-previews create",
+      "group": "automation-form-filler-previews",
+      "description": "Create Automation Form Filler Preview",
+      "auth_required": true,
+      "parameters": [
+        {
+          "name": "--mode",
+          "type": "enum",
+          "required": true,
+          "description": "Operation: inspect or preview."
+        },
+        {
+          "name": "--template-file",
+          "type": "string",
+          "required": true,
+          "description": "DOCX, XLSX, or PDF template file path."
+        },
+        {
+          "name": "--mapping-script",
+          "type": "string",
+          "required": false,
+          "description": "TransformScript mapping script. Required for PDF templates."
+        },
+        {
+          "name": "--flatten-pdf",
+          "type": "bool",
+          "required": false,
+          "description": "Flatten filled PDF fields."
+        },
+        {
+          "name": "--shrink-pdf-text",
+          "type": "bool",
+          "required": false,
+          "description": "Automatically size PDF text fields to fit their values."
+        }
+      ]
+    },
+    {
       "name": "automation-logs list",
       "group": "automation-logs",
       "description": "List Automation Logs",

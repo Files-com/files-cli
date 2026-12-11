@@ -1,9 +1,9 @@
 module github.com/Files-com/files-cli
 
-go 1.27.4
+go 1.27.5
 
 require (
-	github.com/Files-com/files-sdk-go/v3 v3.3.406
+	github.com/Files-com/files-sdk-go/v3 v3.3.407
 	github.com/IGLOU-EU/go-wildcard v1.0.3
 	github.com/VividCortex/ewma v1.2.0
 	github.com/atotto/clipboard v0.1.4
