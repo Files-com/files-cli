@@ -14272,7 +14272,7 @@
           "name": "--session-expiry-minutes",
           "type": "int64",
           "required": false,
-          "description": "Session expiry in minutes"
+          "description": "Session expiry in minutes, from 15 to 10080. Set to null to use the default."
         },
         {
           "name": "--legacy-pairing-enabled",
