@@ -3,7 +3,7 @@ module github.com/Files-com/files-cli
 go 1.27.5
 
 require (
-	github.com/Files-com/files-sdk-go/v3 v3.3.410
+	github.com/Files-com/files-sdk-go/v3 v3.3.411
 	github.com/IGLOU-EU/go-wildcard v1.0.3
 	github.com/VividCortex/ewma v1.2.0
 	github.com/atotto/clipboard v0.1.4
@@ -28,7 +28,7 @@ require (
 	github.com/vbauerster/mpb/v8 v8.9.3
 	github.com/withfig/autocomplete-tools/integrations/cobra v1.2.1
 	github.com/yuin/goldmark v1.7.17
-	golang.org/x/crypto v0.61.0
+	golang.org/x/crypto v0.62.0
 	golang.org/x/sys v0.51.0
 )
 

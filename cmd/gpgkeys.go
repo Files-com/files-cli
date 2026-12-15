@@ -1,6 +1,8 @@
 package cmd
 
 import (
+	"fmt"
+	"reflect"
 	"time"
 
 	"github.com/Files-com/files-cli/lib"
@@ -193,6 +195,7 @@ func GpgKeys() *cobra.Command {
 	usePagerCreate := true
 	createGenerateKeypair := true
 	paramsGpgKeyCreate := files_sdk.GpgKeyCreateParams{}
+	GpgKeyCreateGenerateKeyType := ""
 
 	cmdCreate := &cobra.Command{
 		Use:   "create",
@@ -203,6 +206,12 @@ func GpgKeys() *cobra.Command {
 			ctx := cmd.Context()
 			config := ctx.Value("config").(files_sdk.Config)
 			client := gpg_key.Client{Config: config}
+
+			var GpgKeyCreateGenerateKeyTypeErr error
+			paramsGpgKeyCreate.GenerateKeyType, GpgKeyCreateGenerateKeyTypeErr = lib.FetchKey("generate-key-type", paramsGpgKeyCreate.GenerateKeyType.Enum(), GpgKeyCreateGenerateKeyType)
+			if GpgKeyCreateGenerateKeyType != "" && GpgKeyCreateGenerateKeyTypeErr != nil {
+				return GpgKeyCreateGenerateKeyTypeErr
+			}
 
 			if cmd.Flags().Changed("generate-keypair") {
 				paramsGpgKeyCreate.GenerateKeypair = flib.Bool(createGenerateKeypair)
@@ -231,6 +240,8 @@ func GpgKeys() *cobra.Command {
 	cmdCreate.Flags().BoolVar(&createGenerateKeypair, "generate-keypair", createGenerateKeypair, "If true, generate a new GPG key pair. Can not be used with `public_key`/`private_key`")
 	cmdCreate.Flags().StringVar(&paramsGpgKeyCreate.GenerateFullName, "generate-full-name", "", "Full name of the key owner. Used for the generation of the key. Will be ignored if `generate_keypair` is false.")
 	cmdCreate.Flags().StringVar(&paramsGpgKeyCreate.GenerateEmail, "generate-email", "", "Email address of the key owner. Used for the generation of the key. Will be ignored if `generate_keypair` is false.")
+	cmdCreate.Flags().StringVar(&GpgKeyCreateGenerateKeyType, "generate-key-type", "", fmt.Sprintf("Type of key pair to generate. `rsa` is an RSA-4096 key pair and is the default. `gnupg_hybrid` is a GnuPG post-quantum key pair with an ML-KEM hybrid encryption subkey. `rfc9980` is an RFC 9980 post-quantum key pair with an ML-KEM-768+X25519 encryption subkey. Used for the generation of the key. Will be ignored if `generate_keypair` is false. %v", reflect.ValueOf(paramsGpgKeyCreate.GenerateKeyType.Enum()).MapKeys()))
+	lib.SetFlagEnum(cmdCreate.Flags(), "generate-key-type", paramsGpgKeyCreate.GenerateKeyType.Enum())
 
 	cmdCreate.Flags().StringSliceVar(&fieldsCreate, "fields", []string{}, "comma separated list of field names")
 	cmdCreate.Flags().StringSliceVar(&formatCreate, "format", lib.FormatDefaults, lib.FormatHelpText)

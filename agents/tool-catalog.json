@@ -6993,6 +6993,12 @@
           "type": "string",
           "required": false,
           "description": "Email address of the key owner. Used for the generation of the key. Will be ignored if `generate_keypair` is false."
+        },
+        {
+          "name": "--generate-key-type",
+          "type": "enum",
+          "required": false,
+          "description": "Type of key pair to generate. `rsa` is an RSA-4096 key pair and is the default. `gnupg_hybrid` is a GnuPG post-quantum key pair with an ML-KEM hybrid encryption subkey. `rfc9980` is an RFC 9980 post-quantum key pair with an ML-KEM-768+X25519 encryption subkey. Used for the generation of the key. Will be ignored if `generate_keypair` is false."
         }
       ]
     },

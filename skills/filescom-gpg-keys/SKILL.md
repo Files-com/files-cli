@@ -55,6 +55,7 @@ Create GPG Key.
 | `--generate-keypair` | bool | If true, generate a new GPG key pair. Can not be used with `public_key`/`private_key` |
 | `--generate-full-name` | string | Full name of the key owner. Used for the generation of the key. Will be ignored if `generate_keypair` is false. |
 | `--generate-email` | string | Email address of the key owner. Used for the generation of the key. Will be ignored if `generate_keypair` is false. |
+| `--generate-key-type` | enum | Type of key pair to generate. `rsa` is an RSA-4096 key pair and is the default. `gnupg_hybrid` is a GnuPG post-quantum key pair with an ML-KEM hybrid encryption subkey. `rfc9980` is an RFC 9980 post-quantum key pair with an ML-KEM-768+X25519 encryption subkey. Used for the generation of the key. Will be ignored if `generate_keypair` is false. One of: `rsa`, `gnupg_hybrid`, `rfc9980`. |
 
 ### `files-cli gpg-keys update`
 
