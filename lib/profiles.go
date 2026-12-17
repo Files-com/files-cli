@@ -239,6 +239,14 @@ func (p *Profiles) SetOnConfig() {
 	}
 }
 
+// setSite stores the site in the profile and in the config that requests are sent with.
+func (p *Profiles) setSite(subdomain string, endpoint string) {
+	p.Current().Subdomain = subdomain
+	p.Current().Endpoint = endpoint
+	p.Config.Subdomain = subdomain
+	p.Config.EndpointOverride = endpoint
+}
+
 func (p *Profiles) setWorkspaceId(workspaceId string) {
 	workspaceIdInt, err := strconv.ParseInt(workspaceId, 10, 64)
 	if err != nil {
@@ -540,27 +548,25 @@ func ValidateDomain(domain string) bool {
 }
 
 func CreateSession(ctx context.Context, paramsSessionCreate files_sdk.SessionCreateParams, profile *Profiles) error {
-	var err error
-	profile.Current().Subdomain, err = PromptUserWithPretext(ctx, "Site: %s", lib.DefaultString(profile.Current().Subdomain, profile.Current().Endpoint), "Enter your site subdomain (e.g. mysite) or custom domain (e.g. myfiles.customdomain.com)", profile)
+	site, err := PromptUserWithPretext(ctx, "Site: %s", lib.DefaultString(profile.Current().Subdomain, profile.Current().Endpoint), "Enter your site subdomain (e.g. mysite) or custom domain (e.g. myfiles.customdomain.com)", profile)
 	if err != nil {
 		return err
 	}
 
-	_, err = url.Parse(files_sdk.Config{Subdomain: profile.Current().Subdomain}.Endpoint())
+	subdomain, endpoint := site, ""
+	_, err = url.Parse(files_sdk.Config{Subdomain: site}.Endpoint())
 	if err != nil {
-		customDomain := profile.Current().Subdomain
-		_, err = url.Parse(files_sdk.Config{EndpointOverride: customDomain}.Endpoint())
+		_, err = url.Parse(files_sdk.Config{EndpointOverride: site}.Endpoint())
 		if err != nil {
-			return clierr.Errorf(clierr.ErrorCodeFatal, "invalid domain or subdomain: %v", profile.Current().Subdomain)
+			return clierr.Errorf(clierr.ErrorCodeFatal, "invalid domain or subdomain: %v", site)
 		}
-		profile.Current().Subdomain = ""
-		profile.Current().Endpoint = customDomain
+		subdomain, endpoint = "", site
 	}
 
-	if strings.Contains(profile.Current().Subdomain, ".") {
-		profile.Current().Endpoint = profile.Current().Subdomain
-		profile.Current().Subdomain = ""
+	if strings.Contains(subdomain, ".") {
+		subdomain, endpoint = "", subdomain
 	}
+	profile.setSite(subdomain, endpoint)
 
 	userNameDisplay := "Username: %s"
 	if paramsSessionCreate.Username != "" {
@@ -589,11 +595,9 @@ func CreateSession(ctx context.Context, paramsSessionCreate files_sdk.SessionCre
 	result, err := createSession(*profile.Config, paramsSessionCreate)
 	if err != nil {
 		var x509Err x509.HostnameError
-		if errors.As(err, &x509Err) {
-			customDomain := profile.Current().Subdomain
-			profile.Current().Subdomain = ""
+		if errors.As(err, &x509Err) && profile.Current().Subdomain != "" {
 			profile.SessionId = ""
-			profile.Current().Endpoint = customDomain
+			profile.setSite("", profile.Current().Subdomain)
 			profile.SetOnConfig()
 			result, err = createSession(*profile.Config, paramsSessionCreate)
 		}

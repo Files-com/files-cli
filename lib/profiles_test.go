@@ -13,6 +13,7 @@ import (
 	"path/filepath"
 	"slices"
 	"sort"
+	"strings"
 	"sync"
 	"testing"
 	"time"
@@ -402,6 +403,55 @@ func TestCreateSession_CustomDomain(t *testing.T) {
 	assert.Error(err)
 	assert.Equal("testdomain.com", config.Current().Endpoint)
 	assert.Equal("testuser", config.Current().Username)
+
+	t.Log("logs in to the site typed over the saved one and saves it")
+	{
+		var requestHost string
+		client := &http.Client{
+			Transport: profilesRoundTripFunc(func(req *http.Request) (*http.Response, error) {
+				requestHost = req.URL.Host
+				return &http.Response{
+					StatusCode: http.StatusOK,
+					Header:     http.Header{"Content-Type": []string{"application/json"}},
+					Body:       io.NopCloser(bytes.NewBufferString(`{"id":"SESSION_ID"}`)),
+					Request:    req,
+				}, nil
+			}),
+		}
+		dir := t.TempDir()
+		loadProfile := func() *Profiles {
+			sdkConfig := files_sdk.Config{}.Init().SetCustomClient(client)
+			profile := &Profiles{ConfigDir: dir}
+			require.NoError(t, profile.Load(&sdkConfig, ""))
+			return profile
+		}
+		loginTo := func(savedSite string, site string) {
+			profile := loadProfile()
+			clearSavedSite := strings.Repeat("\x7f", len(savedSite))
+			profile.Overrides = Overrides{
+				Out: bytes.NewBufferString(""),
+				In:  &StubInput{prompts: [][]string{{clearSavedSite, site, "\r"}, {"\r"}}},
+			}.Init()
+			ctx, cancel := context.WithTimeout(context.Background(), time.Second*5)
+			defer cancel()
+			require.NoError(t, CreateSession(ctx, files_sdk.SessionCreateParams{Password: "goodpassword"}, profile))
+		}
+
+		profile := loadProfile()
+		profile.Current().Subdomain = "oldsite"
+		profile.Current().Username = "testuser"
+		require.NoError(t, profile.Save())
+
+		loginTo("oldsite", "testdomain.com")
+		assert.Equal("testdomain.com", requestHost)
+		assert.Equal("", loadProfile().Current().Subdomain)
+		assert.Equal("testdomain.com", loadProfile().Current().Endpoint)
+
+		loginTo("testdomain.com", "othersite")
+		assert.Equal("othersite.files.com", requestHost)
+		assert.Equal("othersite", loadProfile().Current().Subdomain)
+		assert.Equal("", loadProfile().Current().Endpoint)
+	}
 }
 
 func TestCreateSession_InvalidPassword(t *testing.T) {
