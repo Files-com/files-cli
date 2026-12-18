@@ -477,6 +477,9 @@ func (t *Transfers) afterActions(ctx context.Context, f file.JobFile, config fil
 	if t.DryRun {
 		return
 	}
+	if f.Status.Is(status.Skipped) && !f.SourceAtDestination {
+		return
+	}
 
 	if t.AfterDeleteSourceFiles {
 		t.afterActionLog(file.DeleteSource{Direction: f.Direction, Config: config}.Call(f, files_sdk.WithContext(ctx)))

@@ -18,6 +18,7 @@ import (
 
 	"github.com/Files-com/files-cli/lib"
 	files_sdk "github.com/Files-com/files-sdk-go/v3"
+	"github.com/Files-com/files-sdk-go/v3/directory"
 	"github.com/Files-com/files-sdk-go/v3/file"
 	"github.com/Files-com/files-sdk-go/v3/file/manager"
 	"github.com/Files-com/files-sdk-go/v3/file/status"
@@ -951,30 +952,35 @@ func TestFormatConnectionMetricsIncludesSuccessRate(t *testing.T) {
 	assert.Contains(t, line, "Active: 3")
 }
 
-// afterActions runs for every completed or skipped file. In a dry run it must
-// leave the source in place and report no after-action, whichever source
-// follow-up actions are configured.
-func TestAfterActionsDryRunLeavesSourceInPlace(t *testing.T) {
+// afterActions runs for every completed or skipped file. In a dry run, and for
+// a skipped file that is not already at the destination, it must leave the
+// source in place and report no after-action, whichever source follow-up
+// actions are configured.
+func TestAfterActionsLeavesSourceInPlace(t *testing.T) {
 	tests := []struct {
-		name   string
-		delete bool
-		move   bool
+		name       string
+		dryRun     bool
+		fileStatus status.Status
+		delete     bool
+		move       bool
 	}{
-		{name: "delete only", delete: true},
-		{name: "move only", move: true},
-		{name: "delete and move", delete: true, move: true},
+		{name: "dry run delete only", dryRun: true, fileStatus: status.Complete, delete: true},
+		{name: "dry run move only", dryRun: true, fileStatus: status.Complete, move: true},
+		{name: "dry run delete and move", dryRun: true, fileStatus: status.Complete, delete: true, move: true},
+		{name: "skipped not at destination delete", fileStatus: status.Skipped, delete: true},
+		{name: "skipped not at destination move", fileStatus: status.Skipped, move: true},
 	}
 
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {
 			dir := t.TempDir()
 			source := filepath.Join(dir, "source.txt")
-			content := []byte("dry run source")
+			content := []byte("source")
 			require.NoError(t, os.WriteFile(source, content, 0600))
 			moveDestination := filepath.Join(dir, "moved")
 
 			transfer := &Transfers{
-				DryRun:                 true,
+				DryRun:                 tt.dryRun,
 				AfterDeleteSourceFiles: tt.delete,
 				eventBody:              []string{},
 				eventBodyMutex:         &sync.RWMutex{},
@@ -986,9 +992,10 @@ func TestAfterActionsDryRunLeavesSourceInPlace(t *testing.T) {
 			}
 
 			transfer.afterActions(context.Background(), file.JobFile{
-				Status:    status.Complete,
+				Status:    tt.fileStatus,
 				LocalPath: source,
 				File:      files_sdk.File{Path: source},
+				Job:       &file.Job{Direction: direction.UploadType, Type: directory.File},
 			}, files_sdk.Config{})
 
 			got, err := os.ReadFile(source)
