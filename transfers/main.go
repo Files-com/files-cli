@@ -1693,7 +1693,7 @@ func (t *Transfers) CommonFlags(cmd *cobra.Command) {
 	cmd.Flags().BoolVarP(&t.SendLogsToCloud, "send-logs-to-cloud", "l", false, "Log output as external event.")
 	cmd.Flags().BoolVarP(&t.DisableProgressOutput, "disable-progress-output", "d", false, "Disable progress bars and only show status when file is complete.")
 	cmd.Flags().MarkDeprecated("disable-progress-output", "Use `--format` to disable progress bar.")
-	cmd.Flags().IntVar(&t.RetryCount, "retry-count", 2, "Number of retry attempts upon transfer failure.")
+	cmd.Flags().IntVar(&t.RetryCount, "retry-count", 2, "Number of retries in a row without progress before a transfer fails.")
 	cmd.Flags().StringSliceVar(&t.FormatIterFields, "fields", []string{}, "Specify a comma-separated list of field names to display in the output.")
 	cmd.Flags().StringSliceVar(&t.Format, "format", []string{"progress"}, `formats: {progress, text, json, csv, none}.`)
 	cmd.Flags().StringSliceVar(&t.OutFormat, "output-format", []string{"csv"}, `For use with '--output'. formats: {text, json, csv}.`)
