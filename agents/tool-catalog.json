@@ -14671,6 +14671,12 @@
           "description": "Show log in link in user notifications?"
         },
         {
+          "name": "--exavault-api-available",
+          "type": "bool",
+          "required": false,
+          "description": "Allow the legacy ExaVault v1.2 and v2.0 APIs across all Workspaces. Only Files.com can enable them. Site Administrators can disable them permanently; once disabled, nobody can re-enable them. New sites default to disabled."
+        },
+        {
           "name": "--sftp-host-key-type",
           "type": "string",
           "required": false,

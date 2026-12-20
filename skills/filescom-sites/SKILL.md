@@ -159,6 +159,7 @@ Update Site Settings.
 | `--users-can-create-api-keys` | bool | Allow users to create their own API keys? |
 | `--users-can-create-ssh-keys` | bool | Allow users to create their own SSH keys? |
 | `--show-user-notifications-log-in-link` | bool | Show log in link in user notifications? |
+| `--exavault-api-available` | bool | Allow the legacy ExaVault v1.2 and v2.0 APIs across all Workspaces. Only Files.com can enable them. Site Administrators can disable them permanently; once disabled, nobody can re-enable them. New sites default to disabled. |
 | `--sftp-host-key-type` | string | Sftp Host Key Type |
 | `--active-sftp-host-key-id` | int64 | Id of the currently selected custom SFTP Host Key |
 | `--active-sftp-host-key-ids` | []int64 | Ids of the selected custom SFTP Host Keys |

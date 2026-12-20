@@ -191,6 +191,7 @@ func Sites() *cobra.Command {
 	updateUsersCanCreateApiKeys := true
 	updateUsersCanCreateSshKeys := true
 	updateShowUserNotificationsLogInLink := true
+	updateExavaultApiAvailable := true
 	updateProtocolAccessGroupsOnly := true
 	updateRevokeBundleAccessOnDisableOrDelete := true
 	updateGroupAdminsCanAddUsers := true
@@ -611,6 +612,9 @@ func Sites() *cobra.Command {
 			if cmd.Flags().Changed("show-user-notifications-log-in-link") {
 				mapParams["show_user_notifications_log_in_link"] = updateShowUserNotificationsLogInLink
 			}
+			if cmd.Flags().Changed("exavault-api-available") {
+				mapParams["exavault_api_available"] = updateExavaultApiAvailable
+			}
 			if cmd.Flags().Changed("sftp-host-key-type") {
 				lib.FlagUpdate(cmd, "sftp_host_key_type", paramsSiteUpdate.SftpHostKeyType, mapParams)
 			}
@@ -931,6 +935,7 @@ func Sites() *cobra.Command {
 	cmdUpdate.Flags().BoolVar(&updateUsersCanCreateApiKeys, "users-can-create-api-keys", updateUsersCanCreateApiKeys, "Allow users to create their own API keys?")
 	cmdUpdate.Flags().BoolVar(&updateUsersCanCreateSshKeys, "users-can-create-ssh-keys", updateUsersCanCreateSshKeys, "Allow users to create their own SSH keys?")
 	cmdUpdate.Flags().BoolVar(&updateShowUserNotificationsLogInLink, "show-user-notifications-log-in-link", updateShowUserNotificationsLogInLink, "Show log in link in user notifications?")
+	cmdUpdate.Flags().BoolVar(&updateExavaultApiAvailable, "exavault-api-available", updateExavaultApiAvailable, "Allow the legacy ExaVault v1.2 and v2.0 APIs across all Workspaces. Only Files.com can enable them. Site Administrators can disable them permanently; once disabled, nobody can re-enable them. New sites default to disabled.")
 	cmdUpdate.Flags().StringVar(&paramsSiteUpdate.SftpHostKeyType, "sftp-host-key-type", "", "Sftp Host Key Type")
 	cmdUpdate.Flags().Int64Var(&paramsSiteUpdate.ActiveSftpHostKeyId, "active-sftp-host-key-id", 0, "Id of the currently selected custom SFTP Host Key")
 	cmdUpdate.Flags().Int64SliceVar(&paramsSiteUpdate.ActiveSftpHostKeyIds, "active-sftp-host-key-ids", []int64{}, "Ids of the selected custom SFTP Host Keys")
