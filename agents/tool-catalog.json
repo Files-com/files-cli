@@ -9542,7 +9542,13 @@
           "name": "--partner-channel-template-id",
           "type": "int64",
           "required": false,
-          "description": "ID of the Partner Channel Template assigned to this Partner."
+          "description": "First assigned Partner Channel Template ID, for compatibility. Use partner_channel_template_ids for all assignments. Writing this field replaces all assignments with this one Template; null removes all assignments. The list takes precedence when both fields are provided."
+        },
+        {
+          "name": "--partner-channel-template-ids",
+          "type": "[]int64",
+          "required": false,
+          "description": "IDs of Partner Channel Templates assigned to this Partner, in the same Site and Workspace. Providing this replaces all assignments; an empty array removes all assignments. Each Template maintains its own Channel. Unassigned Channels remain in place as manually managed Channels."
         },
         {
           "name": "--responsible-group-id",
@@ -9652,7 +9658,13 @@
           "name": "--partner-channel-template-id",
           "type": "int64",
           "required": false,
-          "description": "ID of the Partner Channel Template assigned to this Partner."
+          "description": "First assigned Partner Channel Template ID, for compatibility. Use partner_channel_template_ids for all assignments. Writing this field replaces all assignments with this one Template; null removes all assignments. The list takes precedence when both fields are provided."
+        },
+        {
+          "name": "--partner-channel-template-ids",
+          "type": "[]int64",
+          "required": false,
+          "description": "IDs of Partner Channel Templates assigned to this Partner, in the same Site and Workspace. Providing this replaces all assignments; an empty array removes all assignments. Each Template maintains its own Channel. Unassigned Channels remain in place as manually managed Channels."
         },
         {
           "name": "--responsible-group-id",

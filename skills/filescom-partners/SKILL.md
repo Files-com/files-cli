@@ -43,7 +43,8 @@ Create Partner.
 | `--allow-user-creation` | bool | Allow Partner Admins to create users. |
 | `--cc-emails-to-responsible-party` | bool | When `true`, the responsible User or Group receives eligible email copies for Partner Users without their own Responsible Party. Welcome emails trigger a separate onboarding notice. Password recovery links, email verification codes, and signed export links go only to the primary email address. |
 | `--notes` | string | Notes about this Partner. |
-| `--partner-channel-template-id` | int64 | ID of the Partner Channel Template assigned to this Partner. |
+| `--partner-channel-template-id` | int64 | First assigned Partner Channel Template ID, for compatibility. Use partner_channel_template_ids for all assignments. Writing this field replaces all assignments with this one Template; null removes all assignments. The list takes precedence when both fields are provided. |
+| `--partner-channel-template-ids` | []int64 | IDs of Partner Channel Templates assigned to this Partner, in the same Site and Workspace. Providing this replaces all assignments; an empty array removes all assignments. Each Template maintains its own Channel. Unassigned Channels remain in place as manually managed Channels. |
 | `--responsible-group-id` | int64 | ID of the Group responsible for this Partner. |
 | `--responsible-user-id` | int64 | ID of the User responsible for this Partner. |
 | `--show-partner-channel-home-page` | bool | Show Partner users a simplified home page built from this Partner's Channels. |
@@ -67,7 +68,8 @@ Update Partner.
 | `--allow-user-creation` | bool | Allow Partner Admins to create users. |
 | `--cc-emails-to-responsible-party` | bool | When `true`, the responsible User or Group receives eligible email copies for Partner Users without their own Responsible Party. Welcome emails trigger a separate onboarding notice. Password recovery links, email verification codes, and signed export links go only to the primary email address. |
 | `--notes` | string | Notes about this Partner. |
-| `--partner-channel-template-id` | int64 | ID of the Partner Channel Template assigned to this Partner. |
+| `--partner-channel-template-id` | int64 | First assigned Partner Channel Template ID, for compatibility. Use partner_channel_template_ids for all assignments. Writing this field replaces all assignments with this one Template; null removes all assignments. The list takes precedence when both fields are provided. |
+| `--partner-channel-template-ids` | []int64 | IDs of Partner Channel Templates assigned to this Partner, in the same Site and Workspace. Providing this replaces all assignments; an empty array removes all assignments. Each Template maintains its own Channel. Unassigned Channels remain in place as manually managed Channels. |
 | `--responsible-group-id` | int64 | ID of the Group responsible for this Partner. |
 | `--responsible-user-id` | int64 | ID of the User responsible for this Partner. |
 | `--show-partner-channel-home-page` | bool | Show Partner users a simplified home page built from this Partner's Channels. |

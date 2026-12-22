@@ -202,7 +202,8 @@ func Partners() *cobra.Command {
 	cmdCreate.Flags().BoolVar(&createAllowUserCreation, "allow-user-creation", createAllowUserCreation, "Allow Partner Admins to create users.")
 	cmdCreate.Flags().BoolVar(&createCcEmailsToResponsibleParty, "cc-emails-to-responsible-party", createCcEmailsToResponsibleParty, "When `true`, the responsible User or Group receives eligible email copies for Partner Users without their own Responsible Party. Welcome emails trigger a separate onboarding notice. Password recovery links, email verification codes, and signed export links go only to the primary email address.")
 	cmdCreate.Flags().StringVar(&paramsPartnerCreate.Notes, "notes", "", "Notes about this Partner.")
-	cmdCreate.Flags().Int64Var(&paramsPartnerCreate.PartnerChannelTemplateId, "partner-channel-template-id", 0, "ID of the Partner Channel Template assigned to this Partner.")
+	cmdCreate.Flags().Int64Var(&paramsPartnerCreate.PartnerChannelTemplateId, "partner-channel-template-id", 0, "First assigned Partner Channel Template ID, for compatibility. Use partner_channel_template_ids for all assignments. Writing this field replaces all assignments with this one Template; null removes all assignments. The list takes precedence when both fields are provided.")
+	cmdCreate.Flags().Int64SliceVar(&paramsPartnerCreate.PartnerChannelTemplateIds, "partner-channel-template-ids", []int64{}, "IDs of Partner Channel Templates assigned to this Partner, in the same Site and Workspace. Providing this replaces all assignments; an empty array removes all assignments. Each Template maintains its own Channel. Unassigned Channels remain in place as manually managed Channels.")
 	cmdCreate.Flags().Int64Var(&paramsPartnerCreate.ResponsibleGroupId, "responsible-group-id", 0, "ID of the Group responsible for this Partner.")
 	cmdCreate.Flags().Int64Var(&paramsPartnerCreate.ResponsibleUserId, "responsible-user-id", 0, "ID of the User responsible for this Partner.")
 	cmdCreate.Flags().BoolVar(&createShowPartnerChannelHomePage, "show-partner-channel-home-page", createShowPartnerChannelHomePage, "Show Partner users a simplified home page built from this Partner's Channels.")
@@ -283,6 +284,9 @@ func Partners() *cobra.Command {
 			if cmd.Flags().Changed("partner-channel-template-id") {
 				lib.FlagUpdate(cmd, "partner_channel_template_id", paramsPartnerUpdate.PartnerChannelTemplateId, mapParams)
 			}
+			if cmd.Flags().Changed("partner-channel-template-ids") {
+				lib.FlagUpdateLen(cmd, "partner_channel_template_ids", paramsPartnerUpdate.PartnerChannelTemplateIds, mapParams)
+			}
 			if cmd.Flags().Changed("responsible-group-id") {
 				lib.FlagUpdate(cmd, "responsible_group_id", paramsPartnerUpdate.ResponsibleGroupId, mapParams)
 			}
@@ -321,7 +325,8 @@ func Partners() *cobra.Command {
 	cmdUpdate.Flags().BoolVar(&updateAllowUserCreation, "allow-user-creation", updateAllowUserCreation, "Allow Partner Admins to create users.")
 	cmdUpdate.Flags().BoolVar(&updateCcEmailsToResponsibleParty, "cc-emails-to-responsible-party", updateCcEmailsToResponsibleParty, "When `true`, the responsible User or Group receives eligible email copies for Partner Users without their own Responsible Party. Welcome emails trigger a separate onboarding notice. Password recovery links, email verification codes, and signed export links go only to the primary email address.")
 	cmdUpdate.Flags().StringVar(&paramsPartnerUpdate.Notes, "notes", "", "Notes about this Partner.")
-	cmdUpdate.Flags().Int64Var(&paramsPartnerUpdate.PartnerChannelTemplateId, "partner-channel-template-id", 0, "ID of the Partner Channel Template assigned to this Partner.")
+	cmdUpdate.Flags().Int64Var(&paramsPartnerUpdate.PartnerChannelTemplateId, "partner-channel-template-id", 0, "First assigned Partner Channel Template ID, for compatibility. Use partner_channel_template_ids for all assignments. Writing this field replaces all assignments with this one Template; null removes all assignments. The list takes precedence when both fields are provided.")
+	cmdUpdate.Flags().Int64SliceVar(&paramsPartnerUpdate.PartnerChannelTemplateIds, "partner-channel-template-ids", []int64{}, "IDs of Partner Channel Templates assigned to this Partner, in the same Site and Workspace. Providing this replaces all assignments; an empty array removes all assignments. Each Template maintains its own Channel. Unassigned Channels remain in place as manually managed Channels.")
 	cmdUpdate.Flags().Int64Var(&paramsPartnerUpdate.ResponsibleGroupId, "responsible-group-id", 0, "ID of the Group responsible for this Partner.")
 	cmdUpdate.Flags().Int64Var(&paramsPartnerUpdate.ResponsibleUserId, "responsible-user-id", 0, "ID of the User responsible for this Partner.")
 	cmdUpdate.Flags().BoolVar(&updateShowPartnerChannelHomePage, "show-partner-channel-home-page", updateShowPartnerChannelHomePage, "Show Partner users a simplified home page built from this Partner's Channels.")
