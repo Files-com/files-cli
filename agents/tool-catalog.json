@@ -1227,7 +1227,7 @@
           "name": "--uri",
           "type": "string",
           "required": true,
-          "description": "Public URI where we will send the AS2 messages (via HTTP/HTTPS)."
+          "description": "Public URI where we will send the AS2 messages (via HTTP/HTTPS). Changing this clears the saved HTTP Authentication password unless http_auth_password is provided with the change."
         },
         {
           "name": "--public-certificate",
@@ -1319,7 +1319,7 @@
           "name": "--uri",
           "type": "string",
           "required": false,
-          "description": "Public URI where we will send the AS2 messages (via HTTP/HTTPS)."
+          "description": "Public URI where we will send the AS2 messages (via HTTP/HTTPS). Changing this clears the saved HTTP Authentication password unless http_auth_password is provided with the change."
         },
         {
           "name": "--public-certificate",
@@ -11131,7 +11131,7 @@
           "name": "--azure-blob-storage-account",
           "type": "string",
           "required": false,
-          "description": "Azure Blob Storage: Account name"
+          "description": "Azure Blob Storage: Account name. Changing this clears any saved credentials that are not provided with the change."
         },
         {
           "name": "--azure-blob-storage-container",
@@ -11143,7 +11143,7 @@
           "name": "--azure-blob-storage-dns-suffix",
           "type": "string",
           "required": false,
-          "description": "Azure Blob Storage: Custom DNS suffix"
+          "description": "Azure Blob Storage: Custom DNS suffix. Changing this clears any saved credentials that are not provided with the change."
         },
         {
           "name": "--azure-blob-storage-hierarchical-namespace",
@@ -11155,13 +11155,13 @@
           "name": "--azure-files-storage-account",
           "type": "string",
           "required": false,
-          "description": "Azure Files: Storage Account name"
+          "description": "Azure Files: Storage Account name. Changing this clears any saved credentials that are not provided with the change."
         },
         {
           "name": "--azure-files-storage-dns-suffix",
           "type": "string",
           "required": false,
-          "description": "Azure Files: Custom DNS suffix"
+          "description": "Azure Files: Custom DNS suffix. Changing this clears any saved credentials that are not provided with the change."
         },
         {
           "name": "--azure-files-storage-share-name",
@@ -11203,7 +11203,7 @@
           "name": "--cloudflare-endpoint",
           "type": "string",
           "required": false,
-          "description": "Cloudflare: endpoint"
+          "description": "Cloudflare: endpoint. Changing this clears any saved credentials that are not provided with the change."
         },
         {
           "name": "--description",
@@ -11263,7 +11263,7 @@
           "name": "--outbound-agent-id",
           "type": "int64",
           "required": false,
-          "description": "Route traffic to outbound on a files-agent"
+          "description": "Route traffic to outbound on a files-agent. Changing this clears any saved credentials that are not provided with the change. OAuth accounts must be reconnected after the change is saved."
         },
         {
           "name": "--custom-domain-id",
@@ -11305,7 +11305,7 @@
           "name": "--hostname",
           "type": "string",
           "required": false,
-          "description": "Hostname or IP address. For Agent Remote Servers, the Agent reports the hostname it connects from at each registration, replacing the stored value. This field is not included in the generated Agent configuration file. Setting it on Create or Update does not change the running Agent."
+          "description": "Hostname or IP address. For Agent Remote Servers, the Agent reports the hostname it connects from at each registration, replacing the stored value. This field is not included in the generated Agent configuration file. Setting it on Create or Update does not change the running Agent. Except for Agent Remote Servers, changing this clears any saved credentials that are not provided with the change."
         },
         {
           "name": "--linode-access-key",
@@ -11401,7 +11401,7 @@
           "name": "--s3-compatible-endpoint",
           "type": "string",
           "required": false,
-          "description": "S3-compatible: endpoint"
+          "description": "S3-compatible: endpoint. Changing this clears any saved credentials that are not provided with the change."
         },
         {
           "name": "--s3-compatible-region",
@@ -11675,7 +11675,7 @@
           "name": "--azure-blob-storage-account",
           "type": "string",
           "required": false,
-          "description": "Azure Blob Storage: Account name"
+          "description": "Azure Blob Storage: Account name. Changing this clears any saved credentials that are not provided with the change."
         },
         {
           "name": "--azure-blob-storage-container",
@@ -11687,7 +11687,7 @@
           "name": "--azure-blob-storage-dns-suffix",
           "type": "string",
           "required": false,
-          "description": "Azure Blob Storage: Custom DNS suffix"
+          "description": "Azure Blob Storage: Custom DNS suffix. Changing this clears any saved credentials that are not provided with the change."
         },
         {
           "name": "--azure-blob-storage-hierarchical-namespace",
@@ -11699,13 +11699,13 @@
           "name": "--azure-files-storage-account",
           "type": "string",
           "required": false,
-          "description": "Azure Files: Storage Account name"
+          "description": "Azure Files: Storage Account name. Changing this clears any saved credentials that are not provided with the change."
         },
         {
           "name": "--azure-files-storage-dns-suffix",
           "type": "string",
           "required": false,
-          "description": "Azure Files: Custom DNS suffix"
+          "description": "Azure Files: Custom DNS suffix. Changing this clears any saved credentials that are not provided with the change."
         },
         {
           "name": "--azure-files-storage-share-name",
@@ -11747,7 +11747,7 @@
           "name": "--cloudflare-endpoint",
           "type": "string",
           "required": false,
-          "description": "Cloudflare: endpoint"
+          "description": "Cloudflare: endpoint. Changing this clears any saved credentials that are not provided with the change."
         },
         {
           "name": "--description",
@@ -11807,7 +11807,7 @@
           "name": "--outbound-agent-id",
           "type": "int64",
           "required": false,
-          "description": "Route traffic to outbound on a files-agent"
+          "description": "Route traffic to outbound on a files-agent. Changing this clears any saved credentials that are not provided with the change. OAuth accounts must be reconnected after the change is saved."
         },
         {
           "name": "--custom-domain-id",
@@ -11849,7 +11849,7 @@
           "name": "--hostname",
           "type": "string",
           "required": false,
-          "description": "Hostname or IP address. For Agent Remote Servers, the Agent reports the hostname it connects from at each registration, replacing the stored value. This field is not included in the generated Agent configuration file. Setting it on Create or Update does not change the running Agent."
+          "description": "Hostname or IP address. For Agent Remote Servers, the Agent reports the hostname it connects from at each registration, replacing the stored value. This field is not included in the generated Agent configuration file. Setting it on Create or Update does not change the running Agent. Except for Agent Remote Servers, changing this clears any saved credentials that are not provided with the change."
         },
         {
           "name": "--linode-access-key",
@@ -11945,7 +11945,7 @@
           "name": "--s3-compatible-endpoint",
           "type": "string",
           "required": false,
-          "description": "S3-compatible: endpoint"
+          "description": "S3-compatible: endpoint. Changing this clears any saved credentials that are not provided with the change."
         },
         {
           "name": "--s3-compatible-region",
