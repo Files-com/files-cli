@@ -9512,7 +9512,7 @@
           "name": "--allow-credential-changes",
           "type": "bool",
           "required": false,
-          "description": "Allow Partner Admins to change or reset credentials for users belonging to this Partner."
+          "description": "Allow Partner Admins to change usernames and email addresses, and change or reset credentials, for users belonging to this Partner."
         },
         {
           "name": "--allow-providing-gpg-keys",
@@ -9628,7 +9628,7 @@
           "name": "--allow-credential-changes",
           "type": "bool",
           "required": false,
-          "description": "Allow Partner Admins to change or reset credentials for users belonging to this Partner."
+          "description": "Allow Partner Admins to change usernames and email addresses, and change or reset credentials, for users belonging to this Partner."
         },
         {
           "name": "--allow-providing-gpg-keys",
@@ -14932,7 +14932,7 @@
           "name": "--smtp-address",
           "type": "string",
           "required": false,
-          "description": "SMTP server hostname or IP"
+          "description": "SMTP server hostname or IP. Changing this clears the saved password unless smtp_password is provided with the change."
         },
         {
           "name": "--smtp-authentication",
@@ -15076,7 +15076,7 @@
           "name": "--smtp-password",
           "type": "string",
           "required": false,
-          "description": "Password for SMTP server."
+          "description": "Password for SMTP server. Required when changing smtp_address if SMTP authentication is enabled."
         }
       ]
     },

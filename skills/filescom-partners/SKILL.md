@@ -38,7 +38,7 @@ Create Partner.
 | `--ai-assistant-personality-id` | int64 | AI Assistant Personality ID assigned to this Partner, if any. Users in the Partner inherit it unless a direct per-user assignment overrides it. |
 | `--allowed-ips` | string | A list of allowed IPs for this Partner. Newline delimited. Partner User IP access is allowed when the IP matches the Partner, User, or Site allowed IP lists. |
 | `--allow-bypassing-2fa-policies` | bool | Allow Partner Admins to change Two-Factor Authentication requirements for Partner Users. |
-| `--allow-credential-changes` | bool | Allow Partner Admins to change or reset credentials for users belonging to this Partner. |
+| `--allow-credential-changes` | bool | Allow Partner Admins to change usernames and email addresses, and change or reset credentials, for users belonging to this Partner. |
 | `--allow-providing-gpg-keys` | bool | Allow Partner Admins to provide GPG keys. |
 | `--allow-user-creation` | bool | Allow Partner Admins to create users. |
 | `--cc-emails-to-responsible-party` | bool | When `true`, the responsible User or Group receives eligible email copies for Partner Users without their own Responsible Party. Welcome emails trigger a separate onboarding notice. Password recovery links, email verification codes, and signed export links go only to the primary email address. |
@@ -63,7 +63,7 @@ Update Partner.
 | `--ai-assistant-personality-id` | int64 | AI Assistant Personality ID assigned to this Partner, if any. Users in the Partner inherit it unless a direct per-user assignment overrides it. |
 | `--allowed-ips` | string | A list of allowed IPs for this Partner. Newline delimited. Partner User IP access is allowed when the IP matches the Partner, User, or Site allowed IP lists. |
 | `--allow-bypassing-2fa-policies` | bool | Allow Partner Admins to change Two-Factor Authentication requirements for Partner Users. |
-| `--allow-credential-changes` | bool | Allow Partner Admins to change or reset credentials for users belonging to this Partner. |
+| `--allow-credential-changes` | bool | Allow Partner Admins to change usernames and email addresses, and change or reset credentials, for users belonging to this Partner. |
 | `--allow-providing-gpg-keys` | bool | Allow Partner Admins to provide GPG keys. |
 | `--allow-user-creation` | bool | Allow Partner Admins to create users. |
 | `--cc-emails-to-responsible-party` | bool | When `true`, the responsible User or Group receives eligible email copies for Partner Users without their own Responsible Party. Welcome emails trigger a separate onboarding notice. Password recovery links, email verification codes, and signed export links go only to the primary email address. |

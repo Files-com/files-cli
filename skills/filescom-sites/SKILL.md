@@ -200,7 +200,7 @@ Update Site Settings.
 | `--login-help-text` | string | Login help text |
 | `--use-dedicated-ips-for-smtp` | bool | If using custom SMTP, should we use dedicated IPs to deliver emails? |
 | `--email-footer-custom-text` | string | Custom footer text for system-generated emails (as Markdown). Supports standard strftime date/time patterns like %Y (4-digit year), %m (month), %d (day). |
-| `--smtp-address` | string | SMTP server hostname or IP |
+| `--smtp-address` | string | SMTP server hostname or IP. Changing this clears the saved password unless smtp_password is provided with the change. |
 | `--smtp-authentication` | string | SMTP server authentication type |
 | `--smtp-from` | string | From address to use when mailing through custom SMTP |
 | `--smtp-username` | string | SMTP server username |
@@ -224,5 +224,5 @@ Update Site Settings.
 | `--login-page-background-image-delete` | bool | If true, will delete the file stored in login_page_background_image |
 | `--disable-2fa-with-delay` | bool | If set to true, we will begin the process of disabling 2FA on this site. |
 | `--redirect-old-subdomain` | bool | If true, and if changing the site subdomain, then create a redirect from the previous Files.com subdomain to the new Files.com subdomain. |
-| `--smtp-password` | string | Password for SMTP server. |
+| `--smtp-password` | string | Password for SMTP server. Required when changing smtp_address if SMTP authentication is enabled. |
 
