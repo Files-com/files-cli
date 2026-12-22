@@ -98,3 +98,34 @@ func TestConfigDownloadModificationTimeSettingPersistsAndResets(t *testing.T) {
 	assert.True(t, profile.Config.ChecksDownloadModificationTime())
 	assert.Equal(t, "testdomain", profile.Current().Subdomain)
 }
+
+func TestConfigSetSiteReplacesSavedSite(t *testing.T) {
+	tests := []struct {
+		name          string
+		args          []string
+		wantSubdomain string
+		wantEndpoint  string
+		wantURL       string
+	}{
+		{"subdomain", []string{"--subdomain", "newsite"}, "newsite", "", "https://newsite.files.com"},
+		{"endpoint", []string{"--endpoint", "https://new.example.com"}, "", "https://new.example.com", "https://new.example.com"},
+		{"both", []string{"--subdomain", "newsite", "--endpoint", "https://new.example.com"}, "", "https://new.example.com", "https://new.example.com"},
+		{"neither", []string{"--username", "newuser"}, "oldsite", "https://old.example.com", "https://old.example.com"},
+	}
+	for _, tt := range tests {
+		t.Run(tt.name, func(t *testing.T) {
+			dir := t.TempDir()
+			profile := loadTempProfile(t, dir)
+			profile.Current().Subdomain = "oldsite"
+			profile.Current().Endpoint = "https://old.example.com"
+			require.NoError(t, profile.Save())
+
+			runConfigCmd(t, loadTempProfile(t, dir), append([]string{"set"}, tt.args...)...)
+
+			reloaded := loadTempProfile(t, dir)
+			assert.Equal(t, tt.wantSubdomain, reloaded.Current().Subdomain)
+			assert.Equal(t, tt.wantEndpoint, reloaded.Current().Endpoint)
+			assert.Equal(t, tt.wantURL, reloaded.Config.Endpoint())
+		})
+	}
+}

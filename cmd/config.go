@@ -28,8 +28,10 @@ func Config() *cobra.Command {
 		Short:   "Stores connection settings and defaults in the config file.",
 		Aliases: []string{"config-set"},
 		Run: func(cmd *cobra.Command, args []string) {
-			if configParams.Subdomain != "" {
-				Profile(cmd).Current().Subdomain = configParams.Subdomain
+			if configParams.Endpoint != "" {
+				Profile(cmd).SetSite("", configParams.Endpoint)
+			} else if configParams.Subdomain != "" {
+				Profile(cmd).SetSite(configParams.Subdomain, "")
 			}
 			if configParams.Username != "" {
 				Profile(cmd).Current().Username = configParams.Username
@@ -43,9 +45,6 @@ func Config() *cobra.Command {
 			}
 			if configParams.WorkspaceId != "" {
 				Profile(cmd).Current().WorkspaceId = configParams.WorkspaceId
-			}
-			if configParams.Endpoint != "" {
-				Profile(cmd).Current().Endpoint = configParams.Endpoint
 			}
 			if configParams.Language != "" {
 				Profile(cmd).Current().Language = configParams.Language
@@ -69,12 +68,12 @@ func Config() *cobra.Command {
 			Profile(cmd).Save()
 		},
 	}
-	configSet.Flags().StringVarP(&configParams.Subdomain, "subdomain", "d", configParams.Subdomain, "Subdomain of site")
+	configSet.Flags().StringVarP(&configParams.Subdomain, "subdomain", "d", configParams.Subdomain, "Subdomain of site. Replaces a saved endpoint.")
 	configSet.Flags().StringVarP(&configParams.Username, "username", "u", configParams.Username, "Username to sign in as")
 	configSet.Flags().StringVarP(&configParams.APIKey, "api-key", "a", configParams.APIKey, "Store API Key in plain text config file `~/.config/files-cli`")
 	configSet.Flags().StringVar(&configParams.SessionId, flagNameSessionId, configParams.SessionId, "Store Session ID in plain text config file `~/.config/files-cli`")
 	configSet.Flags().StringVar(&configParams.WorkspaceId, flagNameWorkspaceId, configParams.WorkspaceId, "Store Workspace ID to scope every command to a specific Workspace")
-	configSet.Flags().StringVarP(&configParams.Endpoint, "endpoint", "e", configParams.Endpoint, "For use with custom domains. Example: 'https://myfilescustomdomain.com'")
+	configSet.Flags().StringVarP(&configParams.Endpoint, "endpoint", "e", configParams.Endpoint, "For use with custom domains. Example: 'https://myfilescustomdomain.com'. Replaces a saved subdomain and is used instead of --subdomain when both are given.")
 	configSet.Flags().StringVarP(&configParams.Language, "language", "l", configParams.Language, "Language to use")
 	configSet.Flags().IntVarP(&configParams.ConcurrentConnectionLimit, "concurrent-connection-limit", "c", configParams.ConcurrentConnectionLimit, "Set the maximum number of concurrent connections.")
 	configSet.Flags().BoolVar(&directTransfers, "direct-transfers", directTransfers, "Attempt direct transfer paths to the Files Agent when available; set to false to use proxied paths only.")

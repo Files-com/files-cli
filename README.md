@@ -267,6 +267,8 @@ This is not required in most cases, but one benefit of setting it is that it ens
 This is always required if your site is configured to disable global acceleration.
 This can also be set to use a mock server in development or CI.
 
+A profile connects to one site, so setting `--endpoint` replaces a saved `--subdomain`, and setting `--subdomain` replaces a saved `--endpoint`.
+
 ```shell title="Example setting"
 files-cli config set --endpoint https://MY-SUBDOMAIN.files.com
 ## alternatively

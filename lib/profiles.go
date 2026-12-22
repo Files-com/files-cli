@@ -239,8 +239,8 @@ func (p *Profiles) SetOnConfig() {
 	}
 }
 
-// setSite stores the site in the profile and in the config that requests are sent with.
-func (p *Profiles) setSite(subdomain string, endpoint string) {
+// SetSite stores the site in the profile and in the config that requests are sent with.
+func (p *Profiles) SetSite(subdomain string, endpoint string) {
 	p.Current().Subdomain = subdomain
 	p.Current().Endpoint = endpoint
 	p.Config.Subdomain = subdomain
@@ -566,7 +566,7 @@ func CreateSession(ctx context.Context, paramsSessionCreate files_sdk.SessionCre
 	if strings.Contains(subdomain, ".") {
 		subdomain, endpoint = "", subdomain
 	}
-	profile.setSite(subdomain, endpoint)
+	profile.SetSite(subdomain, endpoint)
 
 	userNameDisplay := "Username: %s"
 	if paramsSessionCreate.Username != "" {
@@ -597,7 +597,7 @@ func CreateSession(ctx context.Context, paramsSessionCreate files_sdk.SessionCre
 		var x509Err x509.HostnameError
 		if errors.As(err, &x509Err) && profile.Current().Subdomain != "" {
 			profile.SessionId = ""
-			profile.setSite("", profile.Current().Subdomain)
+			profile.SetSite("", profile.Current().Subdomain)
 			profile.SetOnConfig()
 			result, err = createSession(*profile.Config, paramsSessionCreate)
 		}

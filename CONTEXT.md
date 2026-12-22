@@ -88,7 +88,7 @@ files-cli config set --subdomain=MYSITENAME --username=MYUSERNAME
 files-cli login
 ```
 
-Login sessions expire automatically after 6 hours, or sooner if the site's authentication settings dictate a shorter timeout. For custom domains, pass `--endpoint=https://files.example.com` to `config set` instead of `--subdomain`.
+Login sessions expire automatically after 6 hours, or sooner if the site's authentication settings dictate a shorter timeout. For custom domains, pass `--endpoint=https://files.example.com` to `config set` instead of `--subdomain`. Setting either one replaces the other in the saved profile.
 
 ## Global flags (persistent on every subcommand)
 
