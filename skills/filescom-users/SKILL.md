@@ -241,6 +241,7 @@ Delete User.
 | --- | --- | --- |
 | `--id` | int64 | User ID. **Required.** |
 | `--new-owner-id` | int64 | Provide a User ID here to transfer ownership of certain resources such as Automations and Share Links (Bundles) to that new user. |
+| `--revoke-bundles` | bool | If true, revokes all Share Links owned by the deleted user in every Workspace and Child Site, in the background. Cannot be used with `new_owner_id`. |
 
 ## Limitations and considerations
 

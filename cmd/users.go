@@ -972,6 +972,7 @@ func Users() *cobra.Command {
 	var fieldsDelete []string
 	var formatDelete []string
 	usePagerDelete := true
+	deleteRevokeBundles := true
 	paramsUserDelete := files_sdk.UserDeleteParams{}
 
 	cmdDelete := &cobra.Command{
@@ -984,6 +985,10 @@ func Users() *cobra.Command {
 			config := ctx.Value("config").(files_sdk.Config)
 			client := user.Client{Config: config}
 
+			if cmd.Flags().Changed("revoke-bundles") {
+				paramsUserDelete.RevokeBundles = flib.Bool(deleteRevokeBundles)
+			}
+
 			var err error
 			err = client.Delete(paramsUserDelete, files_sdk.WithContext(ctx))
 			if err != nil {
@@ -995,6 +1000,7 @@ func Users() *cobra.Command {
 	cmdDelete.Flags().Int64Var(&paramsUserDelete.Id, "id", 0, "User ID.")
 	lib.SetFlagAPIRequired(cmdDelete.Flags(), "id")
 	cmdDelete.Flags().Int64Var(&paramsUserDelete.NewOwnerId, "new-owner-id", 0, "Provide a User ID here to transfer ownership of certain resources such as Automations and Share Links (Bundles) to that new user.")
+	cmdDelete.Flags().BoolVar(&deleteRevokeBundles, "revoke-bundles", deleteRevokeBundles, "If true, revokes all Share Links owned by the deleted user in every Workspace and Child Site, in the background. Cannot be used with `new_owner_id`.")
 
 	cmdDelete.Flags().StringSliceVar(&fieldsDelete, "fields", []string{}, "comma separated list of field names")
 	cmdDelete.Flags().StringSliceVar(&formatDelete, "format", lib.FormatDefaults, lib.FormatHelpText)

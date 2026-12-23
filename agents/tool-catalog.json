@@ -17428,6 +17428,12 @@
           "type": "int64",
           "required": false,
           "description": "Provide a User ID here to transfer ownership of certain resources such as Automations and Share Links (Bundles) to that new user."
+        },
+        {
+          "name": "--revoke-bundles",
+          "type": "bool",
+          "required": false,
+          "description": "If true, revokes all Share Links owned by the deleted user in every Workspace and Child Site, in the background. Cannot be used with `new_owner_id`."
         }
       ]
     },
