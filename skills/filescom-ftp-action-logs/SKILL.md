@@ -8,6 +8,10 @@ description: |
 
 An FtpActionLog is an audit log for monitoring and troubleshooting operations made to your site through FTP protocol.
 
+By default, log list requests return logs from the last 24 hours. An end date without a start date selects the preceding 24 hours. A start date without an end date selects logs from that date to the present.
+
+Specify both a start and an end date using `created_at` filters to retrieve a longer date range. Pagination returns additional records within that range.
+
 Logs available through this endpoint are retained for 6 months, after which they are automatically discarded. For longer retention, use Files.com SIEM integrations to stream logs in real time to your preferred SIEM, or configure SIEM streaming to a file.
 
 All subcommands also accept the flags documented in [`CONTEXT.md`](../../CONTEXT.md) (`--api-key`, `--format`, `--workspace-id`, `--debug`, and the pagination flags `--cursor` / `--per-page` / `--max-pages` on `list`). Those are not repeated below.
