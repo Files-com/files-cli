@@ -42,7 +42,7 @@ Create Clickwrap.
 | Flag | Type | Description |
 | --- | --- | --- |
 | `--name` | string | Name of the Clickwrap agreement (used when selecting from multiple Clickwrap agreements.) |
-| `--body` | string | Body text of Clickwrap (supports Markdown formatting). |
+| `--body` | string | Body text of Clickwrap (supports Markdown formatting). Cannot be changed while the Clickwrap is in use. Create a new Clickwrap for revised terms. |
 | `--use-with-bundles` | enum | Use this Clickwrap for Bundles?. One of: `none`, `available`, `require`, `available_to_all_users`. |
 | `--use-with-inboxes` | enum | Use this Clickwrap for Inboxes?. One of: `none`, `available`, `require`, `available_to_all_users`. |
 | `--use-with-users` | enum | Use this Clickwrap for Users?  Values: `none`, `require` (new user signup via email invitation only), `require_all_users_once` (show to all users at their next web login; once accepted, not shown again), `require_all_users_always` (show to all users on every web login). One of: `none`, `require`, `require_all_users_once`, `require_all_users_always`. |
@@ -55,7 +55,7 @@ Update Clickwrap.
 | --- | --- | --- |
 | `--id` | int64 | Clickwrap ID. **Required.** |
 | `--name` | string | Name of the Clickwrap agreement (used when selecting from multiple Clickwrap agreements.) |
-| `--body` | string | Body text of Clickwrap (supports Markdown formatting). |
+| `--body` | string | Body text of Clickwrap (supports Markdown formatting). Cannot be changed while the Clickwrap is in use. Create a new Clickwrap for revised terms. |
 | `--use-with-bundles` | enum | Use this Clickwrap for Bundles?. One of: `none`, `available`, `require`, `available_to_all_users`. |
 | `--use-with-inboxes` | enum | Use this Clickwrap for Inboxes?. One of: `none`, `available`, `require`, `available_to_all_users`. |
 | `--use-with-users` | enum | Use this Clickwrap for Users?  Values: `none`, `require` (new user signup via email invitation only), `require_all_users_once` (show to all users at their next web login; once accepted, not shown again), `require_all_users_always` (show to all users on every web login). One of: `none`, `require`, `require_all_users_once`, `require_all_users_always`. |

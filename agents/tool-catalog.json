@@ -4007,7 +4007,7 @@
           "name": "--body",
           "type": "string",
           "required": false,
-          "description": "Body text of Clickwrap (supports Markdown formatting)."
+          "description": "Body text of Clickwrap (supports Markdown formatting). Cannot be changed while the Clickwrap is in use. Create a new Clickwrap for revised terms."
         },
         {
           "name": "--use-with-bundles",
@@ -4051,7 +4051,7 @@
           "name": "--body",
           "type": "string",
           "required": false,
-          "description": "Body text of Clickwrap (supports Markdown formatting)."
+          "description": "Body text of Clickwrap (supports Markdown formatting). Cannot be changed while the Clickwrap is in use. Create a new Clickwrap for revised terms."
         },
         {
           "name": "--use-with-bundles",
