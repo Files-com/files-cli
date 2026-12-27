@@ -66,7 +66,7 @@ Create SIEM HTTP Destination.
 | `--exavault-api-request-send-enabled` | bool | Whether or not sending is enabled for exavault_api_request logs. |
 | `--settings-change-send-enabled` | bool | Whether or not sending is enabled for settings_change logs. |
 | `--destination-type` | enum | Destination Type. One of: `generic`, `splunk`, `azure_legacy`, `qradar`, `sumo`, `rapid7`, `solar_winds`, `new_relic`, `datadog`, `azure`, `file`, `crowdstrike`, `splunk_compatible`. **Required.** |
-| `--destination-url` | string | Destination Url |
+| `--destination-url` | string | Destination Url. Changing this clears any saved tokens, keys, and passwords that are not provided with the change. |
 
 ### `files-cli siem-http-destinations send-test-entry`
 
@@ -76,7 +76,7 @@ send_test_entry SIEM HTTP Destination.
 | --- | --- | --- |
 | `--siem-http-destination-id` | int64 | SIEM HTTP Destination ID |
 | `--destination-type` | enum | Destination Type. One of: `generic`, `splunk`, `azure_legacy`, `qradar`, `sumo`, `rapid7`, `solar_winds`, `new_relic`, `datadog`, `azure`, `file`, `crowdstrike`, `splunk_compatible`. |
-| `--destination-url` | string | Destination Url |
+| `--destination-url` | string | Destination Url. Changing this clears any saved tokens, keys, and passwords that are not provided with the change. |
 | `--name` | string | Name for this Destination |
 | `--additional-headers` | object | Additional HTTP Headers included in calls to the destination URL |
 | `--sending-active` | bool | Whether this SIEM HTTP Destination is currently being sent to or not |
@@ -148,7 +148,7 @@ Update SIEM HTTP Destination.
 | `--exavault-api-request-send-enabled` | bool | Whether or not sending is enabled for exavault_api_request logs. |
 | `--settings-change-send-enabled` | bool | Whether or not sending is enabled for settings_change logs. |
 | `--destination-type` | enum | Destination Type. One of: `generic`, `splunk`, `azure_legacy`, `qradar`, `sumo`, `rapid7`, `solar_winds`, `new_relic`, `datadog`, `azure`, `file`, `crowdstrike`, `splunk_compatible`. |
-| `--destination-url` | string | Destination Url |
+| `--destination-url` | string | Destination Url. Changing this clears any saved tokens, keys, and passwords that are not provided with the change. |
 
 ### `files-cli siem-http-destinations delete`
 

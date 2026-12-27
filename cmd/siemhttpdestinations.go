@@ -266,7 +266,7 @@ func SiemHttpDestinations() *cobra.Command {
 	cmdCreate.Flags().StringVar(&SiemHttpDestinationCreateDestinationType, "destination-type", "", fmt.Sprintf("Destination Type %v", reflect.ValueOf(paramsSiemHttpDestinationCreate.DestinationType.Enum()).MapKeys()))
 	lib.SetFlagEnum(cmdCreate.Flags(), "destination-type", paramsSiemHttpDestinationCreate.DestinationType.Enum())
 	lib.SetFlagAPIRequired(cmdCreate.Flags(), "destination-type")
-	cmdCreate.Flags().StringVar(&paramsSiemHttpDestinationCreate.DestinationUrl, "destination-url", "", "Destination Url")
+	cmdCreate.Flags().StringVar(&paramsSiemHttpDestinationCreate.DestinationUrl, "destination-url", "", "Destination Url. Changing this clears any saved tokens, keys, and passwords that are not provided with the change.")
 
 	cmdCreate.Flags().StringSliceVar(&fieldsCreate, "fields", []string{}, "comma separated list of field names")
 	cmdCreate.Flags().StringSliceVar(&formatCreate, "format", lib.FormatDefaults, lib.FormatHelpText)
@@ -382,7 +382,7 @@ func SiemHttpDestinations() *cobra.Command {
 	cmdSendTestEntry.Flags().Int64Var(&paramsSiemHttpDestinationSendTestEntry.SiemHttpDestinationId, "siem-http-destination-id", 0, "SIEM HTTP Destination ID")
 	cmdSendTestEntry.Flags().StringVar(&SiemHttpDestinationSendTestEntryDestinationType, "destination-type", "", fmt.Sprintf("Destination Type %v", reflect.ValueOf(paramsSiemHttpDestinationSendTestEntry.DestinationType.Enum()).MapKeys()))
 	lib.SetFlagEnum(cmdSendTestEntry.Flags(), "destination-type", paramsSiemHttpDestinationSendTestEntry.DestinationType.Enum())
-	cmdSendTestEntry.Flags().StringVar(&paramsSiemHttpDestinationSendTestEntry.DestinationUrl, "destination-url", "", "Destination Url")
+	cmdSendTestEntry.Flags().StringVar(&paramsSiemHttpDestinationSendTestEntry.DestinationUrl, "destination-url", "", "Destination Url. Changing this clears any saved tokens, keys, and passwords that are not provided with the change.")
 	cmdSendTestEntry.Flags().StringVar(&paramsSiemHttpDestinationSendTestEntry.Name, "name", "", "Name for this Destination")
 	cmdSendTestEntry.Flags().StringVar(&sendTestEntryAdditionalHeadersJSON, "additional-headers", "", "Additional HTTP Headers included in calls to the destination URL Provide as a JSON object.")
 	lib.SetFlagDisplayType(cmdSendTestEntry.Flags(), "additional-headers", "json")
@@ -630,7 +630,7 @@ func SiemHttpDestinations() *cobra.Command {
 	cmdUpdate.Flags().BoolVar(&updateSettingsChangeSendEnabled, "settings-change-send-enabled", updateSettingsChangeSendEnabled, "Whether or not sending is enabled for settings_change logs.")
 	cmdUpdate.Flags().StringVar(&SiemHttpDestinationUpdateDestinationType, "destination-type", "", fmt.Sprintf("Destination Type %v", reflect.ValueOf(paramsSiemHttpDestinationUpdate.DestinationType.Enum()).MapKeys()))
 	lib.SetFlagEnum(cmdUpdate.Flags(), "destination-type", paramsSiemHttpDestinationUpdate.DestinationType.Enum())
-	cmdUpdate.Flags().StringVar(&paramsSiemHttpDestinationUpdate.DestinationUrl, "destination-url", "", "Destination Url")
+	cmdUpdate.Flags().StringVar(&paramsSiemHttpDestinationUpdate.DestinationUrl, "destination-url", "", "Destination Url. Changing this clears any saved tokens, keys, and passwords that are not provided with the change.")
 
 	cmdUpdate.Flags().StringSliceVar(&fieldsUpdate, "fields", []string{}, "comma separated list of field names")
 	cmdUpdate.Flags().StringSliceVar(&formatUpdate, "format", lib.FormatDefaults, lib.FormatHelpText)

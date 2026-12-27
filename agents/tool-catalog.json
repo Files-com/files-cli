@@ -11365,7 +11365,7 @@
           "name": "--remote-server-credential-id",
           "type": "int64",
           "required": false,
-          "description": "ID of Remote Server Credential, if applicable."
+          "description": "ID of Remote Server Credential, if applicable. Except for Agent Remote Servers, changing where the Remote Server connects clears this unless it is provided with the change."
         },
         {
           "name": "--s3-assume-role-arn",
@@ -11909,7 +11909,7 @@
           "name": "--remote-server-credential-id",
           "type": "int64",
           "required": false,
-          "description": "ID of Remote Server Credential, if applicable."
+          "description": "ID of Remote Server Credential, if applicable. Except for Agent Remote Servers, changing where the Remote Server connects clears this unless it is provided with the change."
         },
         {
           "name": "--s3-assume-role-arn",
@@ -13446,7 +13446,7 @@
           "name": "--destination-url",
           "type": "string",
           "required": false,
-          "description": "Destination Url"
+          "description": "Destination Url. Changing this clears any saved tokens, keys, and passwords that are not provided with the change."
         }
       ]
     },
@@ -13472,7 +13472,7 @@
           "name": "--destination-url",
           "type": "string",
           "required": false,
-          "description": "Destination Url"
+          "description": "Destination Url. Changing this clears any saved tokens, keys, and passwords that are not provided with the change."
         },
         {
           "name": "--name",
@@ -13870,7 +13870,7 @@
           "name": "--destination-url",
           "type": "string",
           "required": false,
-          "description": "Destination Url"
+          "description": "Destination Url. Changing this clears any saved tokens, keys, and passwords that are not provided with the change."
         }
       ]
     },
