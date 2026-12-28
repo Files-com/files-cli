@@ -51,11 +51,11 @@ Create Form Field Set.
 | `--user-id` | int64 | User ID.  Provide a value of `0` to operate the current session's user. |
 | `--title` | string | Title to be displayed |
 | `--require-complete-metadata-capture` | bool | Reject answers over 1024 characters or more than 32 answered custom fields to ensure complete file metadata capture |
-| `--workspace-id` | int64 | Workspace ID |
 | `--skip-email` | bool | Skip validating form email |
 | `--skip-name` | bool | Skip validating form name |
 | `--skip-company` | bool | Skip validating company |
 | `--form-fields` | []object | (no description) |
+| `--workspace-id` | int64 | Workspace ID |
 
 ### `files-cli form-field-sets update`
 
@@ -66,7 +66,6 @@ Update Form Field Set.
 | `--id` | int64 | Form Field Set ID. **Required.** |
 | `--title` | string | Title to be displayed |
 | `--require-complete-metadata-capture` | bool | Reject answers over 1024 characters or more than 32 answered custom fields to ensure complete file metadata capture |
-| `--workspace-id` | int64 | Workspace ID |
 | `--skip-email` | bool | Skip validating form email |
 | `--skip-name` | bool | Skip validating form name |
 | `--skip-company` | bool | Skip validating company |

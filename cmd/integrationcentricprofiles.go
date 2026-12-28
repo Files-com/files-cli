@@ -224,9 +224,6 @@ func IntegrationCentricProfiles() *cobra.Command {
 			if cmd.Flags().Changed("name") {
 				lib.FlagUpdate(cmd, "name", paramsIntegrationCentricProfileUpdate.Name, mapParams)
 			}
-			if cmd.Flags().Changed("workspace-id") {
-				lib.FlagUpdate(cmd, "workspace_id", paramsIntegrationCentricProfileUpdate.WorkspaceId, mapParams)
-			}
 			if cmd.Flags().Changed("expected-remote-servers") {
 				parsedUpdateExpectedRemoteServers, parseUpdateExpectedRemoteServersErr := lib.ParseJSONArrayObjectFlag("expected-remote-servers", updateExpectedRemoteServersJSON)
 				if parseUpdateExpectedRemoteServersErr != nil {
@@ -247,7 +244,6 @@ func IntegrationCentricProfiles() *cobra.Command {
 	cmdUpdate.Flags().Int64Var(&paramsIntegrationCentricProfileUpdate.Id, "id", 0, "Integration Centric Profile ID.")
 	lib.SetFlagAPIRequired(cmdUpdate.Flags(), "id")
 	cmdUpdate.Flags().StringVar(&paramsIntegrationCentricProfileUpdate.Name, "name", "", "Profile name")
-	cmdUpdate.Flags().Int64Var(&paramsIntegrationCentricProfileUpdate.WorkspaceId, "workspace-id", 0, "Workspace ID")
 	cmdUpdate.Flags().StringVar(&updateExpectedRemoteServersJSON, "expected-remote-servers", "", "Remote Server integrations the user is expected to add and connect. Each entry requires `server_type` and may include a display `name`. Provide as a JSON array of objects.")
 	lib.SetFlagDisplayType(cmdUpdate.Flags(), "expected-remote-servers", "json")
 	cmdUpdate.Flags().BoolVar(&updateUseForAllUsers, "use-for-all-users", updateUseForAllUsers, "Whether this profile applies to all users in the Workspace by default")

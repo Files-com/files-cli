@@ -227,9 +227,6 @@ func AiAssistantPersonalities() *cobra.Command {
 			if cmd.Flags().Changed("use-by-default") {
 				mapParams["use_by_default"] = updateUseByDefault
 			}
-			if cmd.Flags().Changed("workspace-id") {
-				lib.FlagUpdate(cmd, "workspace_id", paramsAiAssistantPersonalityUpdate.WorkspaceId, mapParams)
-			}
 
 			var aiAssistantPersonality interface{}
 			var err error
@@ -243,7 +240,6 @@ func AiAssistantPersonalities() *cobra.Command {
 	cmdUpdate.Flags().StringVar(&paramsAiAssistantPersonalityUpdate.Name, "name", "", "AI Assistant Personality name.")
 	cmdUpdate.Flags().StringVar(&paramsAiAssistantPersonalityUpdate.SystemPrompt, "system-prompt", "", "System prompt injected into the in-app AI Assistant.")
 	cmdUpdate.Flags().BoolVar(&updateUseByDefault, "use-by-default", updateUseByDefault, "Whether this personality is the default personality for the Workspace.")
-	cmdUpdate.Flags().Int64Var(&paramsAiAssistantPersonalityUpdate.WorkspaceId, "workspace-id", 0, "Workspace ID. `0` means the default workspace.")
 
 	cmdUpdate.Flags().StringSliceVar(&fieldsUpdate, "fields", []string{}, "comma separated list of field names")
 	cmdUpdate.Flags().StringSliceVar(&formatUpdate, "format", lib.FormatDefaults, lib.FormatHelpText)

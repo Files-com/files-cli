@@ -280,12 +280,6 @@
           "type": "bool",
           "required": false,
           "description": "Whether this personality is the default personality for the Workspace."
-        },
-        {
-          "name": "--workspace-id",
-          "type": "int64",
-          "required": false,
-          "description": "Workspace ID. `0` means the default workspace."
         }
       ]
     },
@@ -4476,12 +4470,6 @@
           "description": "Profile name"
         },
         {
-          "name": "--workspace-id",
-          "type": "int64",
-          "required": false,
-          "description": "Workspace ID"
-        },
-        {
           "name": "--mount-mappings",
           "type": "object",
           "required": false,
@@ -4659,12 +4647,6 @@
           "description": "Event Channel name."
         },
         {
-          "name": "--workspace-id",
-          "type": "int64",
-          "required": false,
-          "description": "Workspace ID. 0 means the default workspace."
-        },
-        {
           "name": "--description",
           "type": "string",
           "required": false,
@@ -4681,6 +4663,12 @@
           "type": "bool",
           "required": false,
           "description": "Whether this Event Channel is the default destination for newly published events."
+        },
+        {
+          "name": "--workspace-id",
+          "type": "int64",
+          "required": false,
+          "description": "Workspace ID. 0 means the default workspace."
         }
       ]
     },
@@ -4701,12 +4689,6 @@
           "type": "string",
           "required": false,
           "description": "Event Channel name."
-        },
-        {
-          "name": "--workspace-id",
-          "type": "int64",
-          "required": false,
-          "description": "Workspace ID. 0 means the default workspace."
         },
         {
           "name": "--description",
@@ -6713,12 +6695,6 @@
           "description": "Reject answers over 1024 characters or more than 32 answered custom fields to ensure complete file metadata capture"
         },
         {
-          "name": "--workspace-id",
-          "type": "int64",
-          "required": null,
-          "description": "Workspace ID"
-        },
-        {
           "name": "--skip-email",
           "type": "bool",
           "required": null,
@@ -6741,6 +6717,12 @@
           "type": "[]object",
           "required": null,
           "description": ""
+        },
+        {
+          "name": "--workspace-id",
+          "type": "int64",
+          "required": null,
+          "description": "Workspace ID"
         }
       ]
     },
@@ -6767,12 +6749,6 @@
           "type": "bool",
           "required": null,
           "description": "Reject answers over 1024 characters or more than 32 answered custom fields to ensure complete file metadata capture"
-        },
-        {
-          "name": "--workspace-id",
-          "type": "int64",
-          "required": null,
-          "description": "Workspace ID"
         },
         {
           "name": "--skip-email",
@@ -8142,12 +8118,6 @@
           "type": "string",
           "required": false,
           "description": "Profile name"
-        },
-        {
-          "name": "--workspace-id",
-          "type": "int64",
-          "required": false,
-          "description": "Workspace ID"
         },
         {
           "name": "--expected-remote-servers",

@@ -50,7 +50,6 @@ Update Integration Centric Profile.
 | --- | --- | --- |
 | `--id` | int64 | Integration Centric Profile ID. **Required.** |
 | `--name` | string | Profile name |
-| `--workspace-id` | int64 | Workspace ID |
 | `--expected-remote-servers` | []object | Remote Server integrations the user is expected to add and connect. Each entry requires `server_type` and may include a display `name`. |
 | `--use-for-all-users` | bool | Whether this profile applies to all users in the Workspace by default |
 

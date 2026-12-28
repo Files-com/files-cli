@@ -52,7 +52,6 @@ Update Ai Assistant Personality.
 | `--name` | string | AI Assistant Personality name. |
 | `--system-prompt` | string | System prompt injected into the in-app AI Assistant. |
 | `--use-by-default` | bool | Whether this personality is the default personality for the Workspace. |
-| `--workspace-id` | int64 | Workspace ID. `0` means the default workspace. |
 
 ### `files-cli ai-assistant-personalities delete`
 

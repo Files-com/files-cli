@@ -49,7 +49,6 @@ Update Desktop Configuration Profile.
 | --- | --- | --- |
 | `--id` | int64 | Desktop Configuration Profile ID. **Required.** |
 | `--name` | string | Profile name |
-| `--workspace-id` | int64 | Workspace ID |
 | `--mount-mappings` | object | Mount point mappings for the desktop app. Keys must be a single uppercase Windows drive letter other than A, B, or C, and values are Files.com paths to mount there. |
 | `--use-for-all-users` | bool | Whether this profile applies to all users in the Workspace by default |
 | `--disable-drive-mounting` | bool | Whether the desktop app should hide drive mounting, prevent new drive mounts, and unmount active drive mounts for users with this profile |

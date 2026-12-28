@@ -230,9 +230,6 @@ func DesktopConfigurationProfiles() *cobra.Command {
 			if cmd.Flags().Changed("name") {
 				lib.FlagUpdate(cmd, "name", paramsDesktopConfigurationProfileUpdate.Name, mapParams)
 			}
-			if cmd.Flags().Changed("workspace-id") {
-				lib.FlagUpdate(cmd, "workspace_id", paramsDesktopConfigurationProfileUpdate.WorkspaceId, mapParams)
-			}
 			if cmd.Flags().Changed("mount-mappings") {
 				parsedUpdateMountMappings, parseUpdateMountMappingsErr := lib.ParseJSONObjectFlag("mount-mappings", updateMountMappingsJSON)
 				if parseUpdateMountMappingsErr != nil {
@@ -256,7 +253,6 @@ func DesktopConfigurationProfiles() *cobra.Command {
 	cmdUpdate.Flags().Int64Var(&paramsDesktopConfigurationProfileUpdate.Id, "id", 0, "Desktop Configuration Profile ID.")
 	lib.SetFlagAPIRequired(cmdUpdate.Flags(), "id")
 	cmdUpdate.Flags().StringVar(&paramsDesktopConfigurationProfileUpdate.Name, "name", "", "Profile name")
-	cmdUpdate.Flags().Int64Var(&paramsDesktopConfigurationProfileUpdate.WorkspaceId, "workspace-id", 0, "Workspace ID")
 	cmdUpdate.Flags().StringVar(&updateMountMappingsJSON, "mount-mappings", "", "Mount point mappings for the desktop app. Keys must be a single uppercase Windows drive letter other than A, B, or C, and values are Files.com paths to mount there. Provide as a JSON object.")
 	lib.SetFlagDisplayType(cmdUpdate.Flags(), "mount-mappings", "json")
 	cmdUpdate.Flags().BoolVar(&updateUseForAllUsers, "use-for-all-users", updateUseForAllUsers, "Whether this profile applies to all users in the Workspace by default")

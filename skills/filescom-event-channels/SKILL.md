@@ -36,10 +36,10 @@ Create Event Channel.
 | Flag | Type | Description |
 | --- | --- | --- |
 | `--name` | string | Event Channel name. **Required.** |
-| `--workspace-id` | int64 | Workspace ID. 0 means the default workspace. |
 | `--description` | string | Event Channel description. |
 | `--enabled` | bool | Whether this Event Channel can dispatch events. |
 | `--default-channel` | bool | Whether this Event Channel is the default destination for newly published events. |
+| `--workspace-id` | int64 | Workspace ID. 0 means the default workspace. |
 
 ### `files-cli event-channels update`
 
@@ -49,7 +49,6 @@ Update Event Channel.
 | --- | --- | --- |
 | `--id` | int64 | Event Channel ID. **Required.** |
 | `--name` | string | Event Channel name. |
-| `--workspace-id` | int64 | Workspace ID. 0 means the default workspace. |
 | `--description` | string | Event Channel description. |
 | `--enabled` | bool | Whether this Event Channel can dispatch events. |
 | `--default-channel` | bool | Whether this Event Channel is the default destination for newly published events. |
