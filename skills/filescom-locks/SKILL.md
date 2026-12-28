@@ -12,7 +12,7 @@ The lock feature is designed to emulate the locking functionality provided by We
 
 Files.com's WebDAV offering and desktop app leverage this locking API to manage concurrent file operations, ensuring consistency when multiple users or systems interact with the same files.  It is not used within the Files.com web interface.
 
-Listing locks requires Write permission at the requested path. Without List permission, the caller's own locks are returned in full. Other users' locks on the requested path and its parent folders are returned with a blank token and no owner, user_id, or username; their locks below the requested path are omitted. Lock-conflict errors omit conflicting paths and tokens.
+Listing locks requires Write permission at the requested path. The caller's own locks are returned in full. With include_children, another user's lock below the requested path is returned only when the caller has List permission on the locked path itself, so a Permission Fence or a non-recursive permission on the parent folder keeps locks on its subfolders private. Without List permission on the requested path, other users' locks on that path and its parent folders are returned with a blank token and no owner, user_id, or username, and their locks below it are omitted. Lock-conflict errors include the conflicting lock's token only when the caller has List permission on the requested path and, for a lock below it, on the locked path.
 
 The optional owner parameter is a descriptive label, not the lock creator or a grant of permission. It can be set when creating a lock; refreshing a lock or replacing its token preserves it.
 
