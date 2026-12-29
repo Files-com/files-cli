@@ -24,4 +24,6 @@ List Inbox Uploads.
 | `--filter-gteq` | object | If set, return records where the specified field is greater than or equal the supplied value. Valid fields are `created_at`. |
 | `--filter-lt` | object | If set, return records where the specified field is less than the supplied value. Valid fields are `created_at`. |
 | `--filter-lteq` | object | If set, return records where the specified field is less than or equal the supplied value. Valid fields are `created_at`. |
+| `--inbox-id` | int64 | ID of the associated Inbox. Either this or `inbox_registration_id` is required if the user is not a Site Admin. |
+| `--inbox-registration-id` | int64 | ID of the associated Inbox Registration. Either this or `inbox_id` is required if the user is not a Site Admin. |
 

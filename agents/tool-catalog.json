@@ -8032,6 +8032,18 @@
           "type": "object",
           "required": false,
           "description": "If set, return records where the specified field is less than or equal the supplied value. Valid fields are `created_at`."
+        },
+        {
+          "name": "--inbox-id",
+          "type": "int64",
+          "required": false,
+          "description": "ID of the associated Inbox. Either this or `inbox_registration_id` is required if the user is not a Site Admin."
+        },
+        {
+          "name": "--inbox-registration-id",
+          "type": "int64",
+          "required": false,
+          "description": "ID of the associated Inbox Registration. Either this or `inbox_id` is required if the user is not a Site Admin."
         }
       ]
     },
