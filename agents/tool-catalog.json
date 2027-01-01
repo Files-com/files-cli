@@ -5681,12 +5681,6 @@
           "type": "object",
           "required": false,
           "description": "Versioned success criteria definition for the expectation, including optional Files Transform Script content validation in criteria v2."
-        },
-        {
-          "name": "--workspace-id",
-          "type": "int64",
-          "required": false,
-          "description": "Workspace ID. `0` means the default workspace."
         }
       ]
     },

@@ -374,9 +374,6 @@ func Expectations() *cobra.Command {
 				}
 				mapParams["criteria"] = parsedUpdateCriteria
 			}
-			if cmd.Flags().Changed("workspace-id") {
-				lib.FlagUpdate(cmd, "workspace_id", paramsExpectationUpdate.WorkspaceId, mapParams)
-			}
 
 			if len(args) > 0 && args[0] != "" {
 				mapParams["path"] = args[0]
@@ -414,7 +411,6 @@ func Expectations() *cobra.Command {
 	cmdUpdate.Flags().Int64Var(&paramsExpectationUpdate.MaxOpenInterval, "max-open-interval", 0, "Hard-stop duration in seconds for unscheduled expectations.")
 	cmdUpdate.Flags().StringVar(&updateCriteriaJSON, "criteria", "", "Versioned success criteria definition for the expectation, including optional Files Transform Script content validation in criteria v2. Provide as a JSON object.")
 	lib.SetFlagDisplayType(cmdUpdate.Flags(), "criteria", "json")
-	cmdUpdate.Flags().Int64Var(&paramsExpectationUpdate.WorkspaceId, "workspace-id", 0, "Workspace ID. `0` means the default workspace.")
 
 	cmdUpdate.Flags().StringSliceVar(&fieldsUpdate, "fields", []string{}, "comma separated list of field names")
 	cmdUpdate.Flags().StringSliceVar(&formatUpdate, "format", lib.FormatDefaults, lib.FormatHelpText)

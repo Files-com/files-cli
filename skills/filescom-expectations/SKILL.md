@@ -170,7 +170,6 @@ Update Expectation.
 | `--inactivity-interval` | int64 | How many quiet seconds are required before final closure. |
 | `--max-open-interval` | int64 | Hard-stop duration in seconds for unscheduled expectations. |
 | `--criteria` | object | Versioned success criteria definition for the expectation, including optional Files Transform Script content validation in criteria v2. |
-| `--workspace-id` | int64 | Workspace ID. `0` means the default workspace. |
 
 ### `files-cli expectations delete`
 
